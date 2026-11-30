@@ -126,6 +126,27 @@
       "retiredOn": "2026-11-23",
       "redirectTo": "/fragrance/wood-sage-sea-salt/",
       "reason": "rank-guides score 14 (in 0, cat 4, sole 1)"
+    },
+    {
+      "slug": "silver-mountain-water-alternatives",
+      "title": "Creed Silver Mountain Water Alternatives: Cool Tea and Blackcurrant, and What a Copy Warms Up",
+      "retiredOn": "2026-11-30",
+      "redirectTo": "/fragrance/silver-mountain-water/",
+      "reason": "rank-guides score 12 (in 0, cat 4, sole 0)"
+    },
+    {
+      "slug": "red-tobacco-alternatives",
+      "title": "Mancera Red Tobacco Alternatives: Spice, Smoke and Oud, and What the Listed Alternative Leaves Out",
+      "retiredOn": "2026-11-30",
+      "redirectTo": "/fragrance/red-tobacco/",
+      "reason": "rank-guides score 14 (in 0, cat 4, sole 1)"
+    },
+    {
+      "slug": "oud-wood-alternatives",
+      "title": "Tom Ford Oud Wood Alternatives: Four Routes, Four Different Bottles",
+      "retiredOn": "2026-11-30",
+      "redirectTo": "/fragrance/oud-wood/",
+      "reason": "rank-guides score 16 (in 0, cat 4, sole 2)"
     }
   ]
 }
