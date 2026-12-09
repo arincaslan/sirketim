@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { ValueBar } from "@/components/dupe-finder/value-bar";
 import { describeValueMultiple, formatPricePerMl, pricePerMl, valueMultiple } from "@/lib/similarity";
 import { getOriginalPricing } from "@/lib/catalog";
+import { priceReadMonths } from "@/lib/price-dates";
 import type { DupeCandidate, ReferenceFragrance } from "@/lib/types";
 
 /**
@@ -28,6 +29,14 @@ export function SpecPanel({
   // approximate figure only where no retailer price exists for a known size.
   const original = getOriginalPricing(reference);
   const multiple = valueMultiple(reference, dupe, original);
+  // The "Nx cheaper" claim is only as current as the two prices under it, so
+  // it says when they were read (lib/price-dates.ts). Only computed when the
+  // original's price is a retailer's: an editorial price has no read date and
+  // gets its own sentence below instead.
+  const pricesReadIn =
+    original.source === "retailer" && original.merchantName
+      ? priceReadMonths([original.merchantName, ...(dupe.offers ?? []).map((o) => o.merchant)])
+      : null;
 
   return (
     <div className="flex flex-col gap-8">
@@ -88,9 +97,14 @@ export function SpecPanel({
           than {reference.name} (
           {formatPricePerMl(original.priceUsd, original.bottleMl)} vs{" "}
           {formatPricePerMl(dupe.priceUsd, dupe.bottleMl)}, {dupe.bottleMl}ml bottle).{" "}
+          {/* The "$" was missing here until 2026-12-10: inside a template
+              literal `${original.priceUsd}` is only the interpolation, so the
+              sentence read "77.95 is FragranceShop.com's price". */}
           {original.source === "retailer"
-            ? `${original.priceUsd} is ${original.merchantName}'s price for the ${original.bottleMl}ml bottle.`
-            : "The original's price is our own approximate retail figure."}
+            ? `$${original.priceUsd} is ${original.merchantName}'s price for the ${original.bottleMl}ml bottle${
+                pricesReadIn ? `, and both prices are as listed in ${pricesReadIn}` : ""
+              }. Prices change, so check the shop for today's.`
+            : "The original's price is our own approximate retail figure, and retail prices change."}
         </p>
       </section>
     </div>

@@ -31,9 +31,13 @@ export const PRIVACY_URL_TR = "https://counterscent.com/tr/gizlilik/";
  * again on their next visit - do that when the terms or the privacy notice
  * change materially, in the same commit as the change, and not otherwise.
  *
- * It is the date the catalogue's policy pages carry as UPDATED.
+ * It is the date of the most recently changed policy page's UPDATED line.
+ * Bumped 2026-12-10: the privacy notice (both languages) stopped claiming
+ * that the KVKK Art. 9 standard contracts were being signed and that Sent
+ * copies of sign-in mail were "cleared regularly", neither of which was true,
+ * and now states the actual position and a three-month deletion promise.
  */
-export const POLICY_VERSION = "2026-11-01";
+export const POLICY_VERSION = "2026-12-10";
 
 /** Every policy, in both languages, for the screens that put them in front
  *  of a producer. One list, so the sign-in panel and the acceptance screen

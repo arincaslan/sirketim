@@ -22,6 +22,7 @@ import {
 import { getVerificationBadge } from "@/lib/verification";
 import { getGuidesLinkingTo } from "@/lib/related-guides";
 import { formatPricePerMl } from "@/lib/similarity";
+import { priceReadMonth, priceReadMonths } from "@/lib/price-dates";
 import { breadcrumbSchema } from "@/lib/jsonld";
 import { absoluteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -147,6 +148,17 @@ export default function FragrancePage({ params }: { params: { slug: string } }) 
   const nearestCovered = dupes.length === 0 ? getNearestCoveredOriginal(reference) : null;
   const originalOffers = getOriginalOffers(reference);
   const pricing = getOriginalPricing(reference);
+  // When the rail's retailer price was read (lib/price-dates.ts). Null for an
+  // editorial price, which has its own caption, or an unknown source.
+  const pricingReadIn =
+    pricing.source === "retailer" && pricing.merchantName
+      ? priceReadMonth(pricing.merchantName)
+      : null;
+  // Buttons no longer carry prices (2026-12-10), so with two retailers the
+  // second one's price would otherwise vanish from the page. Listed in the
+  // caption under the buttons instead.
+  const pricedOffers = originalOffers.filter((o) => o.priceUsd != null);
+  const offersReadIn = priceReadMonths(pricedOffers.map((o) => o.merchantName));
   const relatedOriginals = getRelatedOriginals(reference);
   const relatedGuides = getGuidesLinkingTo(reference.slug);
   const [minHours, maxHours] = reference.longevityHoursRange;
@@ -208,8 +220,9 @@ export default function FragrancePage({ params }: { params: { slug: string } }) 
       <p className="mt-3 max-w-[64ch] text-xs leading-relaxed text-muted-foreground">
         {pricing.source === "retailer" ? (
           <>
-            {pricing.merchantName}&rsquo;s listed price for the {pricing.bottleMl}ml bottle.
-            Prices change, so check the shop for what it costs today.
+            {pricing.merchantName}&rsquo;s listed price for the {pricing.bottleMl}ml bottle
+            {pricingReadIn ? ` when we last read it, in ${pricingReadIn}` : ""}. Prices change,
+            so check the shop for what it costs today.
           </>
         ) : (
           <>
@@ -235,47 +248,59 @@ export default function FragrancePage({ params }: { params: { slug: string } }) 
                      the retailers are unranked (see getOriginalOffers) and the
                      caption below says so wherever there is more than one. */
                   buttonVariants({ variant: i === 0 ? "default" : "outline" }),
-                  /* THE LABEL HAS TO BE ALLOWED TO WRAP, since the size was
-                     added to it. buttonVariants is whitespace-nowrap with a
-                     fixed h-11, and "Buy for $77.95 / 100ml at
-                     FragranceShop.com" measures 390px - wider than a 375px
-                     phone, so the page grew a horizontal scrollbar rather
-                     than the button growing a second line. max-w-full and
-                     min-h-11 keep it one line wherever it fits and two lines
-                     where it does not. */
+                  /* The label may wrap. It was added when the label carried a
+                     price and size ("Buy for $77.95 / 100ml at
+                     FragranceShop.com", 390px, wider than a 375px phone).
+                     Since 2026-12-10 the label is only "Buy at <retailer>",
+                     which fits on one line, but the allowance stays as a
+                     guard for a long retailer name. */
                   "h-auto min-h-11 w-fit max-w-full gap-2 whitespace-normal py-2.5 text-center"
                 )}
               >
-                {/* The retailer's own price, which is also what the rail above
-                    quotes - a button must never name a price its own
-                    destination contradicts.
-
-                    THE SIZE TRAVELS WITH THE PRICE, added 2026-09-19. A bare
-                    "Buy for $349.95" is a number with no unit: the reader has
-                    to look back up to the rail to learn what it buys, and when
-                    the rail is showing our own editorial figure ($325) rather
-                    than a retailer's, the two numbers differ and the button
-                    looks wrong rather than merely unlabelled. `priceMl` is
-                    non-null exactly when `priceUsd` is (checked across all 216
-                    references: zero cases of one without the other), so this
-                    never renders a dangling separator. */}
-                {offer.priceUsd != null
-                  ? `Buy for $${offer.priceUsd} / ${offer.priceMl}ml at ${offer.merchantName}`
-                  : `Buy at ${offer.merchantName}`}
+                {/* NO PRICE IN THE BUTTON, founder decision 2026-12-10. From
+                    2026-09-19 this read "Buy for $77.95 / 100ml at
+                    FragranceShop.com", on the principle that a button must
+                    never name a price its destination contradicts. Nothing
+                    refreshes these prices, so by December every one was a
+                    two-to-three-month-old snapshot and the button WAS the
+                    contradiction. The price now lives in the rail above and
+                    the caption below, each saying when it was read. */}
+                Buy at {offer.merchantName}
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </a>
             ))}
           </div>
+          {/* THE DISCLOSURE SITS DIRECTLY UNDER THE BUTTONS, added 2026-12-10.
+              Until then these pages carried buy buttons with the only mention
+              of affiliate income in the site footer, which the FTC's
+              endorsement guidance (16 CFR 255) does not accept as clear and
+              conspicuous: the disclosure has to be where the link is. It is
+              FIRST of the captions here on purpose; the ui-ux-pro-max review
+              of the first version found it third in a stack of three, which
+              is proximity in name only. */}
+          <p className="max-w-[64ch] text-xs leading-relaxed text-muted-foreground">
+            These buy buttons are affiliate links: we may earn a commission if you buy through
+            one. That does not affect any score on this page.{" "}
+            <Link href="/disclosure/" className="underline underline-offset-4">
+              How we earn
+            </Link>
+          </p>
+          {/* One paragraph for the two-retailer case. With one priced retailer
+              the rail above already gave its price, and repeating it reads like
+              two different prices. With two, the second retailer's price
+              appears nowhere else now that buttons carry none, so both are
+              listed here with when they were read. */}
           {originalOffers.length > 1 && (
             <p className="max-w-[64ch] text-xs leading-relaxed text-muted-foreground">
-              Two retailers stock this and we are enrolled with both, so both are here with
-              their own prices. They are not ranked: a price is only comparable when both quote
-              the same bottle size, and they do not always.
+              Two retailers stock this and we are enrolled with both.{" "}
+              {pricedOffers.length > 1 &&
+                `Listed prices: ${pricedOffers
+                  .map((o) => `${o.merchantName} $${o.priceUsd} / ${o.priceMl}ml`)
+                  .join("; ")}${offersReadIn ? `, as read in ${offersReadIn}` : ""}. `}
+              They are not ranked: a price is only comparable when both quote the same bottle
+              size, and they do not always. Check the shop for today&rsquo;s price.
             </p>
           )}
-          {/* Only the no-price case needs saying; when we do have a retailer
-              price the rail above already gave it, and repeating it reads like
-              two different prices. */}
           {originalOffers.some((o) => o.priceUsd == null) && (
             <p className="max-w-[64ch] text-xs leading-relaxed text-muted-foreground">
               Where no price is shown, that retailer stocks this but not in a{" "}

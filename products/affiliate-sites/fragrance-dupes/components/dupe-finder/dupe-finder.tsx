@@ -10,9 +10,11 @@ import { REFERENCES } from "@/lib/dupes-data";
 import { hasRealAffiliateLink } from "@/lib/affiliate-links";
 import {
   filterDupesByProducer,
+  getOriginalPricing,
   getProducerSlugsFor,
   getRankedDupesFor,
 } from "@/lib/catalog";
+import { priceReadMonths } from "@/lib/price-dates";
 
 /**
  * The results surface.
@@ -47,6 +49,17 @@ export function DupeFinder({ initialReferenceSlug }: { initialReferenceSlug?: st
     () => filterDupesByProducer(rankedDupes, producerSlug),
     [rankedDupes, producerSlug]
   );
+  // When the prices behind the cards' per-ml claims were read. Null when the
+  // original's price is our editorial figure (no read date) or a merchant's
+  // date is unknown; the caption then says so without naming a month.
+  const original = getOriginalPricing(reference);
+  const pricesReadIn =
+    original.source === "retailer" && original.merchantName
+      ? priceReadMonths([
+          original.merchantName,
+          ...visibleDupes.flatMap((d) => (d.offers ?? []).map((o) => o.merchant)),
+        ])
+      : null;
 
   const [dupeSlug, setDupeSlug] = useState(rankedDupes[0]?.slug);
 
@@ -95,14 +108,24 @@ export function DupeFinder({ initialReferenceSlug }: { initialReferenceSlug?: st
                 Nobody has listed an alternative to {reference.name} yet.
               </p>
               {hasRealAffiliateLink(reference.affiliateLinkId) ? (
-                <a
-                  href={`/go/${reference.affiliateLinkId}`}
-                  rel="sponsored nofollow noopener"
-                  target="_blank"
-                  className="text-sm font-semibold text-primary underline underline-offset-4"
-                >
-                  Buy {reference.name} - ${reference.priceUsd}
-                </a>
+                /* Until 2026-12-10 this read "Buy Obsession - $76": our own
+                   hand-maintained approximate RETAIL price, on a link to a
+                   discounter that charged $21.95 for the same bottle, and with
+                   no affiliate disclosure anywhere near it. Now: no price, and
+                   the disclosure on the line below the link. */
+                <div className="flex flex-col gap-1.5">
+                  <a
+                    href={`/go/${reference.affiliateLinkId}`}
+                    rel="sponsored nofollow noopener"
+                    target="_blank"
+                    className="text-sm font-semibold text-primary underline underline-offset-4"
+                  >
+                    Buy {reference.name}
+                  </a>
+                  <p className="max-w-[52ch] text-xs text-muted-foreground">
+                    Affiliate link: we may earn a commission if you buy through it.
+                  </p>
+                </div>
               ) : (
                 <p className="max-w-[52ch] text-sm text-muted-foreground">
                   We are not enrolled in a retailer programme yet, so there is nothing to link
@@ -163,6 +186,14 @@ export function DupeFinder({ initialReferenceSlug }: { initialReferenceSlug?: st
               >
                 How we calculate it
               </a>
+            </p>
+            {/* Every card makes a per-ml price claim ("2.3x cheaper"), and
+                every one is a snapshot (lib/price-dates.ts). Said once under
+                the list rather than on each card. */}
+            <p className="mt-2 text-xs text-muted-foreground">
+              {pricesReadIn
+                ? `Per-ml prices and savings use prices as listed in ${pricesReadIn}; they may have changed since.`
+                : "Per-ml prices and savings use earlier retailer prices, or our own approximate retail figure for the original; they may have changed since."}
             </p>
           </div>
 

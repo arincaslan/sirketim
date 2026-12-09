@@ -28,7 +28,7 @@ export const metadata = legalMetadata({
   tr: "/tr/gizlilik/",
 });
 
-const UPDATED = "1 November 2026";
+const UPDATED = "10 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -136,8 +136,9 @@ export default function PrivacyPage() {
           automatically within 48 hours.
         </li>
         <li>
-          <strong>Clicks on listings:</strong> we count clicks on each listing&apos;s buy link, with
-          the page they came from. These records identify no visitor.
+          <strong>Clicks on listings:</strong> not recorded yet. When producer listings go live we
+          will count clicks on each listing&apos;s buy link, with the page they came from, in a form
+          that identifies no visitor, and this policy will say so before we start.
         </li>
       </ul>
       <p>
@@ -152,8 +153,10 @@ export default function PrivacyPage() {
         They are transactional, so they carry no unsubscribe link: if you stop requesting them, they
         stop. We send no newsletter or marketing email. If that ever changes, it will be opt-in only,
         with an unsubscribe link in every message, as Turkish Law No. 6563 requires. Our email
-        provider keeps a copy of each sign-in email in our mailbox; we clear these copies regularly
-        and use them for nothing else.
+        provider automatically saves a copy of each sign-in email in our business mailbox&apos;s
+        Sent folder, and this cannot be switched off. The copy holds your address and a link that
+        stopped working 15 minutes after it was sent. We use these copies for nothing else and
+        delete them at least every three months.
       </p>
       <p>
         <strong>Automated checks.</strong> Some checks on a submission run automatically, for example
@@ -189,12 +192,14 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        These providers are outside Türkiye, so using them transfers personal data abroad. Under
-        KVKK Article 9 these transfers rest on the standard contracts published by the Turkish
-        Personal Data Protection Board, which we are signing with each provider and notifying to the
-        Authority. Analytics data is, in addition, only collected if you allow it. For visitors in
-        the EEA, the providers rely on the European Commission&apos;s standard contractual clauses or
-        the EU-US Data Privacy Framework.
+        These providers are outside Türkiye, so using them transfers personal data abroad. KVKK
+        Article 9 requires a safeguard for such transfers; for these providers that is the standard
+        contract published by the Turkish Personal Data Protection Board, signed with the provider
+        and notified to the Authority. As of the date of this policy those contracts have not yet
+        been signed with every provider; we will update this section as each one is. Analytics
+        data is, in addition, only collected if you allow it. For visitors in the EEA, the
+        providers rely on the European Commission&apos;s standard contractual clauses or the EU-US
+        Data Privacy Framework.
       </p>
 
       <h2>6. How long we keep data</h2>
@@ -212,6 +217,10 @@ export default function PrivacyPage() {
           longer published.
         </li>
         <li>Analytics: the shortest retention period Google Analytics offers.</li>
+        <li>
+          Copies of sign-in emails in our mailbox&apos;s Sent folder: deleted at least every three
+          months.
+        </li>
         <li>Emails to us: normally no longer than two years after the last message.</li>
       </ul>
 

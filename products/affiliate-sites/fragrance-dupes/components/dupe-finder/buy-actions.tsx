@@ -3,6 +3,7 @@ import { AffiliateLink } from "@/components/kit/AffiliateLink";
 import { buttonVariants } from "@/components/ui/button";
 import { hasRealAffiliateLink } from "@/lib/affiliate-links";
 import { getOriginalOffers, isHouseProduct } from "@/lib/catalog";
+import { priceReadMonths } from "@/lib/price-dates";
 import { formatPricePerMl } from "@/lib/similarity";
 import { cn } from "@/lib/utils";
 import type { Currency, DupeCandidate, MerchantOffer, ReferenceFragrance } from "@/lib/types";
@@ -59,6 +60,14 @@ export function BuyActions({
   // own", which is simply untrue of one retailer's two bottles. Count distinct
   // merchants and say the other thing when there is only one.
   const merchantCount = new Set(offers.map((o) => o.merchant)).size;
+  // Every price on screen is a snapshot (see lib/price-dates.ts), so the block
+  // says once when it was read. Null when any shown price has no known date,
+  // and then the caption says only "check the shop", never a guessed month.
+  const pricedOriginals = originalOffers.filter((o) => o.priceUsd != null);
+  const pricesReadIn = priceReadMonths([
+    ...offers.map((o) => o.merchant),
+    ...pricedOriginals.map((o) => o.merchantName),
+  ]);
 
   if (house) {
     return (
@@ -121,32 +130,41 @@ export function BuyActions({
                 id={offer.affiliateLinkId!}
                 className={cn(
                   buttonVariants({ variant: "outline" }),
-                  /* Same wrap allowance as the fragrance page's buttons, and
-                     for the same reason: the size now travels with the price,
-                     and this column is narrower than that page's. */
+                  /* Wrap allowance kept for long retailer names in this narrow
+                     column, though the label no longer carries a price. */
                   "h-auto min-h-11 max-w-full gap-2 whitespace-normal py-2.5 text-center"
                 )}
               >
-                {/* The retailer's own price, not `reference.priceUsd`. That field is
-                    an approximate RETAIL figure and both these merchants are
-                    discounters - 34 of the 80 comparable prices are more than 40%
-                    apart - so "Buy the original - $76" could send a reader to a
-                    $21.95 page. A price beside a buy button has to be the price at
-                    its far end, or no price at all. */}
-                {offer.priceUsd != null
-                  ? `${offer.merchantName} - $${offer.priceUsd} / ${offer.priceMl}ml`
-                  : `${offer.merchantName}`}
+                {/* NO PRICE IN THE BUTTON, founder decision 2026-12-10. The
+                    price used to sit here ("FragranceShop.com - $77.95 /
+                    100ml"), and it was a September snapshot on a December
+                    button: a reader takes a price on a buy button as the price
+                    at its far end, and nothing keeps it current. The price is
+                    in the caption below instead, with the month it was read. */}
+                Original at {offer.merchantName}
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </AffiliateLink>
             ))}
           </div>
-          {/* A retailer with no price quoted is one that stocks the fragrance but
-              not in the bottle size this page compares. Saying so beats both
-              guessing across sizes and hiding a retailer that genuinely has it. */}
+          {/* Each retailer's own price for the original, not
+              `reference.priceUsd` (an approximate RETAIL figure: these
+              merchants discount hard, so it could quote $76 for a $21.95
+              page). A retailer with no price is one that stocks the fragrance
+              but not in the bottle size this page compares; saying so beats
+              both guessing across sizes and hiding a retailer that has it. */}
+          {pricedOriginals.length > 0 && (
+            <p className="max-w-[58ch] text-xs text-muted-foreground">
+              Listed price for the original:{" "}
+              {pricedOriginals
+                .map((o) => `${o.merchantName} $${o.priceUsd} / ${o.priceMl}ml`)
+                .join("; ")}
+              .
+            </p>
+          )}
           {originalOffers.some((o) => o.priceUsd == null) && (
             <p className="max-w-[58ch] text-xs text-muted-foreground">
-              Where no price is shown, that retailer stocks it but not in a{" "}
-              {reference.bottleMl}ml bottle we can price against - so we link the shop
+              Where no price is listed, that retailer stocks it but not in a{" "}
+              {reference.bottleMl}ml bottle we can price against, so we link the shop
               without quoting a figure rather than guess across sizes.
             </p>
           )}
@@ -160,6 +178,8 @@ export function BuyActions({
           side had an enrolled programme and the other did not — the normal case
           here. Overstating what we earn from is a false statement about our own
           incentives, so the count drives the wording. */}
+      {/* Disclosure first, price date second: the affiliate statement is the
+          one the FTC needs to be conspicuous, so it leads the sentence. */}
       <p className="text-xs leading-relaxed text-muted-foreground">
         {buyable.length + originalOffers.length === 0 ? (
           <>
@@ -177,6 +197,10 @@ export function BuyActions({
             notes and facets alone.
           </>
         )}
+        {offers.length + pricedOriginals.length > 0 &&
+          (pricesReadIn
+            ? ` Prices are as each retailer listed them in ${pricesReadIn} and may have changed, so check the shop for today's.`
+            : " Prices may have changed since we read them, so check the shop for today's.")}
       </p>
     </div>
   );

@@ -8,6 +8,7 @@ import { PM_MERCHANT } from "@/lib/data/pm-offers.generated";
 import { hasRealAffiliateLink } from "@/lib/affiliate-links";
 import { itemListSchema } from "@/lib/jsonld";
 import { formatPricePerMl } from "@/lib/similarity";
+import { priceReadMonths } from "@/lib/price-dates";
 import { absoluteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -60,6 +61,9 @@ function slugifyBrand(brand: string): string {
 
 const products = getShopOriginals();
 const withComparison = products.filter((p) => p.referenceSlug).length;
+// Two retailers' prices are on this page, read on different days. The footer
+// used to attribute every one of them to FragranceShop alone.
+const pricesReadIn = priceReadMonths(Array.from(new Set(products.map((p) => p.merchantName))));
 
 export const metadata: Metadata = {
   title: "Where to Buy the Originals",
@@ -216,9 +220,10 @@ export default function OriginalsPage() {
           facets alone.
         </p>
         <p>
-          Prices are {CJ_MERCHANT.name}&rsquo;s own and were current when their product feed
-          was published &mdash; check the shop for what it costs today. Every name above is a
-          trade mark of its own owner; we name each fragrance in order to list it.
+          Prices are each retailer&rsquo;s own
+          {pricesReadIn ? `, as listed in ${pricesReadIn}` : ""}, and may have changed since:
+          check the shop for what it costs today. Every name above is a trade mark of its own
+          owner; we name each fragrance in order to list it.
         </p>
       </div>
     </div>

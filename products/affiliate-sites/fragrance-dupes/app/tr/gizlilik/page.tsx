@@ -21,7 +21,7 @@ export const metadata = legalMetadata({
   tr: "/tr/gizlilik/",
 });
 
-const UPDATED = "1 Kasım 2026";
+const UPDATED = "10 Aralık 2026";
 
 export default function GizlilikPage() {
   return (
@@ -136,8 +136,9 @@ export default function GizlilikPage() {
           saklanır ve sayaçlar 48 saat içinde otomatik olarak silinir.
         </li>
         <li>
-          <strong>İlan tıklamaları:</strong> her ilanın satın alma bağlantısına yapılan tıklamaları, hangi
-          sayfadan gelindiğiyle birlikte sayarız. Bu kayıtlar hiçbir ziyaretçiyi tanımlamaz.
+          <strong>İlan tıklamaları:</strong> henüz kaydedilmiyor. Üretici ilanları yayına girdiğinde her
+          ilanın satın alma bağlantısına yapılan tıklamaları, hangi sayfadan gelindiğiyle birlikte ve
+          hiçbir ziyaretçiyi tanımlamayacak biçimde sayacağız; başlamadan önce bu metni güncelleyeceğiz.
         </li>
       </ul>
       <p>
@@ -154,8 +155,10 @@ export default function GizlilikPage() {
         bağlantısı içermez: talep etmeyi bıraktığınızda gelmez. Bülten veya ticari elektronik ileti
         göndermeyiz. Bu değişirse, yalnızca önceden onay alarak ve her iletide 6563 sayılı Kanun&apos;un
         gerektirdiği şekilde ret bağlantısıyla göndeririz. E-posta sağlayıcımız gönderilen her giriş
-        e-postasının bir kopyasını posta kutumuzda tutar; bu kopyaları düzenli olarak temizleriz ve başka
-        hiçbir amaçla kullanmayız.
+        e-postasının bir kopyasını şirket posta kutumuzun Gönderilenler klasörüne otomatik olarak
+        kaydeder ve bu özellik kapatılamamaktadır. Kopya, e-posta adresinizi ve gönderildikten 15
+        dakika sonra geçerliliğini yitirmiş bir bağlantıyı içerir. Bu kopyaları başka hiçbir amaçla
+        kullanmayız ve en geç üç ayda bir sileriz.
       </p>
       <p>
         <strong>Otomatik kontroller.</strong> Gönderilen ilanlara ilişkin bazı kontroller otomatik çalışır;
@@ -192,10 +195,12 @@ export default function GizlilikPage() {
       </ul>
       <p>
         Bu hizmet sağlayıcılar Türkiye dışındadır; dolayısıyla kullanılmaları kişisel verilerin yurt
-        dışına aktarılması anlamına gelir. Bu aktarımlar KVKK m. 9 kapsamında, Kişisel Verileri Koruma
-        Kurulu&apos;nun ilan ettiği standart sözleşmelere dayanılarak yapılır; bu sözleşmeleri her
-        sağlayıcıyla imzalama ve Kuruma bildirme sürecindeyiz. Analiz verisi, buna ek olarak, yalnızca
-        siz izin verirseniz toplanır. Avrupa Ekonomik Alanı&apos;ndaki kişiler bakımından
+        dışına aktarılması anlamına gelir. KVKK m. 9 bu aktarımlar için bir güvence arar; bu
+        sağlayıcılar bakımından bu güvence, Kişisel Verileri Koruma Kurulu&apos;nun ilan ettiği
+        standart sözleşmenin sağlayıcıyla imzalanması ve Kuruma bildirilmesidir. Bu metnin tarihi
+        itibarıyla söz konusu sözleşmeler henüz her sağlayıcıyla imzalanmış değildir; her biri
+        imzalandıkça bu bölümü güncelleyeceğiz. Analiz verisi, buna ek olarak, yalnızca siz izin
+        verirseniz toplanır. Avrupa Ekonomik Alanı&apos;ndaki kişiler bakımından
         sağlayıcılar, Avrupa Komisyonu&apos;nun standart sözleşme hükümlerine veya AB-ABD Veri
         Gizliliği Çerçevesi&apos;ne dayanır.
       </p>
@@ -214,6 +219,10 @@ export default function GizlilikPage() {
           gerektiği sürece ve en fazla on yıl saklanır. Geri çekilen ilan artık yayımlanmaz.
         </li>
         <li>Analiz verileri: Google Analytics&apos;in sunduğu en kısa saklama süresi.</li>
+        <li>
+          Posta kutumuzun Gönderilenler klasöründeki giriş e-postası kopyaları: en geç üç ayda bir
+          silinir.
+        </li>
         <li>Bize gönderilen e-postalar: olağan durumda son mesajdan itibaren en fazla iki yıl.</li>
       </ul>
       <p>

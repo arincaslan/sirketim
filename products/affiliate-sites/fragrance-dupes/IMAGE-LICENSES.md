@@ -67,9 +67,28 @@ site build (`DESIGN.md` sections 7 and 10). Abstract scent-mood imagery: no real
 bottle, label or brand appears, per the trademark caution in
 `departments/web-development/CLAUDE.md`.
 
-**Open item for the founder:** confirm that the OpenArt plan used when these
-were generated grants commercial use of outputs, and keep a dated copy of those
-terms here. This register does not assert it.
+**Checked 2026-12-10, and mostly closed.** What is established, and from where:
+
+- **The terms.** OpenArt's Terms of Service (openart.ai/terms, read
+  2026-12-10), section 4.1: OpenArt "makes no claims of ownership or copyright
+  of AI-generated Output"; on every plan you "may freely use Output you
+  generate for non-commercial purposes"; on **Plus and above** you "may also
+  freely use Output you generate for commercial purposes". The **free plan
+  grants no commercial use** and its output may carry a visible watermark
+  (section 4.5). Section 9.15 lists section 4 among those that survive
+  termination.
+- **The plan at the time.** The six files were committed on **2026-08-25**
+  (commit fc76275). On **2026-08-19** `openart_account_get` reported the
+  account on the **"Plus"** plan (recorded in
+  `departments/accounting/ledger.md`). So they were made on a plan that grants
+  commercial use.
+- **What is still not certain.** The terms do not say in so many words that
+  commercial rights in Plus-era output continue after a downgrade. Section 4
+  surviving termination is the best reading that they do; a lawyer can confirm.
+- **The account is on the FREE plan now** (`openart_account_get`, 2026-12-10:
+  plan "Free", 39 credits). **Anything generated on it from here on may NOT be
+  used on this site or any commercial surface.** Upgrade first, and record the
+  plan and date here next to the asset.
 
 `public/og-cover.png` is our own design (rendered from a throwaway route, see
 `CLAUDE.md`).
