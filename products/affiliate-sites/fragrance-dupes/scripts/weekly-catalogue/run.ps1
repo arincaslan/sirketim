@@ -83,13 +83,20 @@ try {
     $prompt += ' DRY RUN: do steps 0-6 and write the report, but commit nothing and push nothing; print the report instead.'
   }
 
-  # No local MCP server loads (Neon, Hostinger, OpenArt, ...): an empty strict config.
-  $mcpConfig = Join-Path $Base 'empty-mcp.json'
-  Set-Content -Path $mcpConfig -Value '{"mcpServers":{}}' -Encoding ASCII
-
+  # Tools. Headless Claude refuses any tool not in $allowed (nobody is there to approve it), so the
+  # allowlist is the real fence; $denied removes the rest outright as a second layer.
+  # --strict-mcp-config is NOT used: measured 2026-12-18, it also drops the claude.ai Gmail
+  # connector, which step 1 of the runbook needs to read a renamed CJ file name.
   $allowed = 'Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,mcp__claude_ai_Gmail__search_threads,mcp__claude_ai_Gmail__get_message'
+  # Every other MCP server, whole (local ones from .mcp.json and claude.ai connectors).
+  $deniedServers = @(
+    'mcp__Neon', 'mcp__claude_ai_Claude_Docs', 'mcp__claude_ai_Hostinger_Mail', 'mcp__21st', 'mcp__claude-artifacts',
+    'mcp__openart', 'mcp__fanvue', 'mcp__motion', 'mcp__chrome-devtools', 'mcp__claude-code-remote',
+    'mcp__hostinger-dns', 'mcp__hostinger-domains', 'mcp__hostinger-hosting', 'mcp__hostinger-vps', 'mcp__hostinger-email',
+    'mcp__plugin_cloudflare_cloudflare'
+  )
   # Read-only Gmail: every tool that sends, changes, labels, trashes or downloads is refused by name.
-  $denied = @(
+  $gmailWrite = @(
     'send_message', 'reply', 'forward', 'create_draft', 'update_draft', 'delete_draft', 'get_draft', 'list_drafts',
     'trash_message', 'trash_thread', 'untrash_message', 'untrash_thread',
     'mark_message_spam', 'mark_thread_spam', 'unmark_message_spam', 'unmark_thread_spam',
@@ -97,11 +104,11 @@ try {
     'create_label', 'update_label', 'delete_label', 'list_labels',
     'apply_sensitive_message_label', 'apply_sensitive_thread_label', 'download_gmail_attachment', 'get_thread'
   ) | ForEach-Object { "mcp__claude_ai_Gmail__$_" }
+  $denied = $deniedServers + $gmailWrite
 
   $claudeArgs = @(
     '-p', $prompt,
     '--model', $Model,
-    '--strict-mcp-config', '--mcp-config', $mcpConfig,
     '--allowedTools', $allowed,
     '--disallowedTools', ($denied -join ','),
     '--permission-mode', 'acceptEdits',

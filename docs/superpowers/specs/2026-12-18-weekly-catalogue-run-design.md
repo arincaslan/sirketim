@@ -63,7 +63,7 @@ New fragrances launch every week, and the catalogue (`products/affiliate-sites/f
   2. `git fetch` + `git reset --hard origin/main` there (the clone holds no human work), then runs `npm install` in the project;
   3. starts `claude -p` with a fixed prompt that only points at the runbook. Changing the procedure means editing the runbook, never the task;
   4. writes the full transcript to `%USERPROFILE%\counterscent-catalogue-run\logs\<date>.log`, which stays local.
-- Tool limits: `--strict-mcp-config` with an empty config, so no local MCP server (Neon, Hostinger, OpenArt, 21st) loads. Gmail is allowed only through `search_threads` and `get_message`, and every other Gmail tool is listed in `--disallowedTools`. Bash, Read, Write, Edit, Glob, Grep, WebSearch and WebFetch are allowed. The plan verifies that `claude -p` really exposes the claude.ai Gmail connector. If it does not, the run uses only the known file names and reports any 404.
+- Tool limits: an allowlist (headless Claude refuses any tool not on it) plus every other MCP server denied by name. *Changed during the build, 2026-12-18:* `--strict-mcp-config` was the first design, but measured headless it also drops the claude.ai Gmail connector, so it is not used. Gmail is allowed only through `search_threads` and `get_message`, and every other Gmail tool is listed in `--disallowedTools`. Bash, Read, Write, Edit, Glob, Grep, WebSearch and WebFetch are allowed. The plan verifies that `claude -p` really exposes the claude.ai Gmail connector. If it does not, the run uses only the known file names and reports any 404.
 - Model: `claude-sonnet-5-5`, matching the guide rotation. The founder can change it in `run.ps1`.
 
 ### Credential
