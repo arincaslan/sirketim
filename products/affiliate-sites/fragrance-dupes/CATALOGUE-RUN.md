@@ -176,7 +176,7 @@ Dropped: <name> (<reason>), ...
 
 Never report a deploy you have not seen.
 
-1. Poll every 60 seconds (unauthenticated GitHub allows 60 requests an hour) `https://api.github.com/repos/arincaslan/sirketim/commits/<sha>/check-runs` until `Workers Builds: counterscent` is `completed`, for up to 15 minutes. `conclusion: success` = deployed. Anything else is reported as not deployed.
+1. Poll every 60 seconds (unauthenticated GitHub allows 60 requests an hour) `https://api.github.com/repos/arincaslan/sirketim/commits/<sha>/check-runs` until `Workers Builds: counterscent` is `completed`, for up to 15 minutes. `conclusion: success` = deployed. On `failure`, when step 6 passed locally, the usual cause is a transient Google Fonts fetch inside Cloudflare's build (`next/font/google` loader, `Cannot read properties of null`; three such failures on 2026-12-18, then success): push **one** empty commit (`git commit --allow-empty -m "Catalogue run YYYY-MM-DD: redeploy"`) and poll again. Still failing → report it as not deployed.
 2. For each new original, `curl -s -o /dev/null -w "%{http_code}" --resolve counterscent.com:443:<ip> https://counterscent.com/fragrance/<slug>/` → `200`. Get the ip from `nslookup counterscent.com 1.1.1.1`, because the local router serves stale DNS. If the site cannot be reached, say so and rely on (1). A network failure is neither a pass nor a fail.
 3. **Commit B:** fill in the report's step 8 results. If dupes were added, run `cd P && node scripts/generate-listing-dates.mjs` now (it dates each listing from the commit that introduced it, so it only works after commit A) and stage `P/lib/data/listing-dates.generated.ts`. Commit as `Catalogue run YYYY-MM-DD: report` and push it as in step 7.
 
