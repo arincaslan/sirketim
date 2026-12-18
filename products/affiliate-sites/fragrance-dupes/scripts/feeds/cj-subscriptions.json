@@ -1,0 +1,26 @@
+{
+  "cid": "8058200",
+  "subscriptions": [
+    {
+      "slug": "perfumania",
+      "id": "321049",
+      "advertiserId": "17335854",
+      "lastFile": "Perfumania_com-Like_product_feed_Aug_2026-shopping.txt.zip",
+      "lastFetched": "2026-12-18"
+    },
+    {
+      "slug": "fragranceoutlet",
+      "id": "322160",
+      "advertiserId": "17353261",
+      "lastFile": "The_Fragrance_Outlet-Like_product_feed_sep_2026-shopping.txt.zip",
+      "lastFetched": "2026-12-18"
+    },
+    {
+      "slug": "irfe",
+      "id": "322161",
+      "advertiserId": "17213922",
+      "lastFile": null,
+      "lastFetched": null
+    }
+  ]
+}

@@ -39,4 +39,5 @@ next-env.d.ts
 # stays out. The README stays tracked. See scripts/feeds/README.md.
 /scripts/feeds/*
 !/scripts/feeds/README.md
+!/scripts/feeds/cj-subscriptions.json
 .neon
