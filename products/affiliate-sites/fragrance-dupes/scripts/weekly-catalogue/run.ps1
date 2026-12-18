@@ -1,4 +1,4 @@
-<#
+﻿<#
   Counterscent weekly catalogue run: launcher.
 
   Windows Task Scheduler starts this every Thursday 10:00 (register-task.ps1). It:
@@ -10,7 +10,12 @@
   Everything goes to %USERPROFILE%\counterscent-catalogue-run\logs\<yyyy-MM-dd>.log, which stays local.
 
   Credentials: the CJ password comes from the CJ_DT_PASS user environment variable and is only
-  ever read by scripts/fetch-cj-feeds.mjs. This file never prints it.
+  ever read by scripts/fetch-cj-feeds.mjs. This file never prints it. Every OTHER credential in the
+  environment (Cloudflare, Hostinger, ...) is removed before Claude starts: the agent reads
+  untrusted text and must not hold keys it does not need.
+
+  If the run fails, or ends without pushing its report, this file pushes a short Turkish failure
+  report itself (catalogue-runs/<date>.md), so a failure is never silent. Helpers: run-lib.ps1.
 
   Usage: run.ps1 [-DryRun] [-Model claude-sonnet-5-5]
   -DryRun: the run does steps 0-6 and writes its report, but commits and pushes nothing.
@@ -31,20 +36,8 @@ $Log = Join-Path $Logs "$Today.log"
 
 New-Item -ItemType Directory -Force -Path $Logs | Out-Null
 
-function Write-RunLog([string]$Message) {
-  $line = '{0} {1}' -f (Get-Date -Format 'HH:mm:ss'), $Message
-  Add-Content -Path $Log -Value $line -Encoding UTF8
-}
-
-function Invoke-Logged([string]$Exe, [string[]]$Arguments) {
-  # Native output goes to the log line by line. stderr is merged so failures are visible there.
-  $previous = $ErrorActionPreference
-  $ErrorActionPreference = 'Continue'
-  & $Exe @Arguments 2>&1 | ForEach-Object { Add-Content -Path $Log -Value "$_" -Encoding UTF8 }
-  $code = $LASTEXITCODE
-  $ErrorActionPreference = $previous
-  return $code
-}
+. (Join-Path $PSScriptRoot 'run-lib.ps1')
+function Write-RunLog([string]$Message) { Write-LogLine $Log $Message }
 
 # One run at a time. A lock younger than 4 hours means a run is in progress.
 if (Test-Path $Lock) {
@@ -64,23 +57,26 @@ try {
 
   if (-not (Test-Path (Join-Path $Clone '.git'))) {
     Write-RunLog "Cloning into $Clone"
-    if ((Invoke-Logged 'git' @('clone', 'https://github.com/arincaslan/sirketim', $Clone)) -ne 0) { throw 'git clone failed' }
+    if ((Invoke-Logged 'git' @('clone', 'https://github.com/arincaslan/sirketim', $Clone) $Log) -ne 0) { throw 'git clone failed' }
   }
-  # The clone holds no human work: reset it hard. -fd (not -fdx) keeps ignored feeds and node_modules.
-  foreach ($gitArgs in @(@('fetch', 'origin'), @('reset', '--hard', 'origin/main'), @('clean', '-fd'))) {
-    if ((Invoke-Logged 'git' (@('-C', $Clone) + $gitArgs)) -ne 0) { throw "git $($gitArgs -join ' ') failed" }
-  }
+  # The clone holds no human work: force it to origin/main. clean -fd (not -fdx) keeps ignored feeds and node_modules.
+  Reset-Clone -Clone $Clone -Log $Log
 
   Push-Location $Project
   try {
-    if ((Invoke-Logged 'npm.cmd' @('install', '--no-audit', '--no-fund')) -ne 0) { throw 'npm install failed' }
+    if ((Invoke-Logged 'npm.cmd' @('install', '--no-audit', '--no-fund') $Log) -ne 0) { throw 'npm install failed' }
   } finally { Pop-Location }
   # npm install rewrites lockfiles as a side effect; the run must never commit that.
-  Invoke-Logged 'git' @('-C', $Clone, 'checkout', '--', '.') | Out-Null
+  Invoke-Logged 'git' @('-C', $Clone, 'checkout', '--', '.') $Log | Out-Null
 
   $prompt = "Follow products/affiliate-sites/fragrance-dupes/CATALOGUE-RUN.md exactly. Today is $Today."
   if ($DryRun) {
     $prompt += ' DRY RUN: do steps 0-6 and write the report, but commit nothing and push nothing; print the report instead.'
+  }
+  $missingFeeds = Get-MissingFeeds -FeedsDir (Join-Path $Project 'scripts\feeds')
+  if ($missingFeeds.Count) {
+    Write-RunLog "Missing dupe feeds: $($missingFeeds -join ', ')"
+    $prompt += " These dupe feeds are missing from scripts/feeds/ in this clone: $($missingFeeds -join ', '). Report them as missing feeds; do not describe the gap as low dupe supply."
   }
 
   # Tools. Headless Claude refuses any tool not in $allowed (nobody is there to approve it), so the
@@ -114,15 +110,29 @@ try {
     '--permission-mode', 'acceptEdits',
     '--output-format', 'stream-json', '--verbose'
   )
+  $removedSecrets = Remove-SecretEnv
+  Write-RunLog "Removed from the agent's environment: $(if ($removedSecrets.Count) { $removedSecrets -join ', ' } else { 'nothing' })"
   Write-RunLog 'Starting claude -p'
   Push-Location $Clone
-  try { $exitCode = Invoke-Logged 'claude.cmd' $claudeArgs } finally { Pop-Location }
+  try { $exitCode = Invoke-Logged 'claude.cmd' $claudeArgs $Log } finally { Pop-Location }
   Write-RunLog "claude exited with $exitCode"
+  $failure = if ($exitCode -ne 0) { "Claude $exitCode koduyla durdu (çıkış kodu)." } else { 'Claude bitti ama raporunu yayına göndermedi.' }
 }
 catch {
   Write-RunLog "FAILED before or during the run: $($_.Exception.Message)"
   $exitCode = 1
+  $failure = "Başlatıcı hata verdi: $($_.Exception.Message)"
 }
+try {
+  # Publish-FailureReport does nothing when the run already pushed its report.
+  if (-not $DryRun -and (Test-Path (Join-Path $Clone '.git'))) {
+    if (Publish-FailureReport -Clone $Clone -Date $Today -Reason $failure -Log $Log) {
+      Write-RunLog 'Pushed a failure report.'
+      if ($exitCode -eq 0) { $exitCode = 2 }
+    }
+  }
+}
+catch { Write-RunLog "Could not push a failure report: $($_.Exception.Message)" }
 finally {
   Remove-Item -Path $Lock -Force -ErrorAction SilentlyContinue
 }

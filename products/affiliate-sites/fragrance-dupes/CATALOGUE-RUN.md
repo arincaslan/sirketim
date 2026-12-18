@@ -10,7 +10,7 @@ Where this file and `products/affiliate-sites/fragrance-dupes/CLAUDE.md` disagre
 
 - **It runs on win10, not in the cloud,** because merchant feeds are licensed, gitignored data (`scripts/feeds/`). They exist only on this machine.
 - **It works in its own clone** (`%USERPROFILE%\counterscent-catalogue-run\sirketim`), which `run.ps1` resets to `origin/main` before each run. The founder's working copy is routinely dirty, and nothing of theirs may ever ship by accident. Never touch a path outside this clone.
-- **Growth is capped and gated, not maximised.** At most 10 originals per run, and only pyramids two sources agree on. Dupes publish only when the retailer itself names the original. A thin week is a correct result: dupe supply, not effort, is the bottleneck (CLAUDE.md, "COVERAGE IS CAPPED BY WHAT THE DUPE INDUSTRY MAKES").
+- **Growth is capped and gated, not maximised.** At most 10 originals per run, and only pyramids two sources agree on. Dupes publish only when the retailer itself names the original. A thin week is a correct result when supply is thin (CLAUDE.md, "COVERAGE IS CAPPED BY WHAT THE DUPE INDUSTRY MAKES"). A missing or stale feed is **not** thin supply: it is a setup gap, and the report names it as one.
 - **Deploy = push to `main`.** Workers Builds deploys about two minutes later. The run holds no Cloudflare credential and must never use one.
 
 ## Never
@@ -23,6 +23,9 @@ Where this file and `products/affiliate-sites/fragrance-dupes/CLAUDE.md` disagre
 - Publish a guessed pyramid, a merchant's `topnote_`/`middlenote_`/`basenote_` tags as a pyramid, a flanker / "Type Perfume Oil" / tester / set as an original, or an editorial-judgement dupe pairing.
 - Generate, retouch or hand-pick a bottle image, or hand-set `imageUrl`. Photographs come only from the generated manifests, and only for merchants we earn from.
 - Stage anything not listed in step 7. Never commit `scripts/feeds/*` except `cj-subscriptions.json`.
+- Edit any script (`P/scripts/**`), including lookup tables inside scripts (`SOURCES`, `VENDOR_ALIAS`, `MANUAL_MATCHES`, `HOUSE_BRANDS`, ...). A table edit you do not commit is lost at next week's reset, and the next regeneration then silently drops that link or image from the live site. A candidate that would need one goes to the report.
+- Edit this runbook, `CLAUDE.md`, `README.md` or any other doc. If you find one wrong, say so in the report; the founder changes the procedure, never the run.
+- Put licensed feed rows, raw feed prices, or any mail content into the report or a commit message. The repo is **public**. Name products and link to their pages instead.
 
 ## Procedure
 
@@ -54,7 +57,7 @@ What each feed is for:
 cd P && node scripts/ingest-perfumania.mjs --refresh
 ```
 
-This re-crawls the storefront and rewrites `lib/data/pm-*.generated.ts`. It changes Perfumania's prices, so **set `"Perfumania.com"` in `lib/price-dates.ts` to today** in the same commit. If the crawl fails, restore the generated files (`git checkout -- P/lib/data`) and go on without new Perfumania-stocked originals.
+This re-crawls the storefront and rewrites `lib/data/pm-*.generated.ts`. It changes Perfumania's prices, so **set `"Perfumania.com"` in `lib/price-dates.ts` to today** in the same commit. If the crawl fails, restore the generated files **from the repo root** (`git checkout -- P/lib/data`) and go on without new Perfumania-stocked originals. Your shell keeps its working directory between commands: check `pwd` before any command with a `P/` path.
 
 ### 3. Choose originals: at most 10
 
@@ -93,8 +96,9 @@ Dupe merchants:
 - Clone of Perfume (117395)
 - AromaPassions (34989)
 
-1. Run `cd P && node scripts/match-feed-pairings.mjs --all` over whatever dupe feeds are in `scripts/feeds/`.
-2. Read each merchant's public Shopify catalogue for products the feeds do not have: `https://<shop>/collections/all/products.json?page=N`, then `https://<shop>/products/<handle>.js` for each candidate (price in cents, `available`, variant titles and SKUs).
+1. For each dupe feed present in `P/scripts/feeds/` (`opulensi.csv`, `clone-of-perfume.csv`, `aromapassions.csv`), run `cd P && node scripts/match-feed-pairings.mjs --feed <name without .csv>`. (`--all` only adds weak matches; it does not mean all feeds.) A feed that is missing is reported **as a missing feed**, never as low dupe supply.
+2. Read each merchant's public Shopify catalogue for new products: `https://<shop>/collections/all/products.json?page=N`, then `https://<shop>/products/<handle>.js` for each candidate (price in cents, `available`, variant titles and SKUs).
+   **An Awin buy link needs the product's `aw_product_id`, and only the Awin feed carries it.** These feeds date from September 2026, so a product the merchant added since then is in no feed on disk and **cannot get a link**. List it in the report under "needs a fresh Awin feed" with the retailer's claim and URL. Never build a link without that id.
 
 A dupe is **published** only if all of these hold:
 - the **retailer itself names the original** (title, URL or description) → `pairingBasis` quotes it, with the link;
@@ -109,7 +113,7 @@ Write it the way the existing entries in `P/lib/dupes-data.ts` and `P/lib/affili
 
 **Editorial candidates** (a pairing we would assert, which the retailer does not) go to the report only, with the evidence, for the founder to decide.
 
-If this step changed dupes, set those merchants' dates in `lib/price-dates.ts` to today, and run `node scripts/generate-listing-dates.mjs --check`. Its header explains when it needs running after the commit.
+If this step changed dupes, set those merchants' dates in `lib/price-dates.ts` to today. Their listing dates are generated after commit A (step 8).
 
 ### 6. Build and check, the way Cloudflare does
 
@@ -125,7 +129,9 @@ Then confirm `P/out/fragrance/<slug>/index.html` exists for every new original.
 
 **DRY RUN** (when the prompt says so): stop after step 6. Commit nothing, push nothing, and print the step 9 report as your final answer.
 
-### 7. Commit and push
+### 7. Commit and push (commit A)
+
+The report (step 9) is written **before** this commit, with the step 8 results marked *bekliyor* (pending). Step 8 then fills them in, in commit B.
 
 `git status --short`, then stage **only** these paths:
 
@@ -138,11 +144,13 @@ Then confirm `P/out/fragrance/<slug>/index.html` exists for every new original.
 - `P/public/images/`
 - `P/scripts/feeds/cj-subscriptions.json`
 - `P/catalogue-runs/<today>.md`
-- `P/scripts/feeds/README.md` and this file, only if this run found them wrong
+
+Before committing, run `git status --short` again. Nothing may remain modified outside that list except lockfiles (restored next) and ignored files. If a script or doc shows as modified, restore it (`git checkout -- <path>`) and move whatever needed it to the report.
 
 Then:
 1. `git checkout -- package-lock.json P/package-lock.json` (lockfiles are never committed).
 2. `git pull --rebase origin main && git push origin main`. Retry that pair up to three times if the push is rejected.
+3. **If `pull --rebase` stops on a conflict:** `git rebase --abort`, then `git reset --hard origin/main`, and push the report alone (it says the catalogue changes were dropped because of a conflict, and with which files). Never resolve a conflict in someone else's change.
 
 Commit message:
 
@@ -156,16 +164,17 @@ Dropped: <name> (<reason>), ...
 
 **A week with nothing to add** still commits and pushes the report alone, as `Catalogue run YYYY-MM-DD: +0 originals / +0 dupes`.
 
-### 8. Prove it is live
+### 8. Prove it is live, then commit B
 
 Never report a deploy you have not seen.
 
-1. Poll `https://api.github.com/repos/arincaslan/sirketim/commits/<sha>/check-runs` until `Workers Builds: counterscent` is `completed`, for up to 15 minutes. `conclusion: success` = deployed. Anything else is reported as not deployed.
+1. Poll every 60 seconds (unauthenticated GitHub allows 60 requests an hour) `https://api.github.com/repos/arincaslan/sirketim/commits/<sha>/check-runs` until `Workers Builds: counterscent` is `completed`, for up to 15 minutes. `conclusion: success` = deployed. Anything else is reported as not deployed.
 2. For each new original, `curl -s -o /dev/null -w "%{http_code}" --resolve counterscent.com:443:<ip> https://counterscent.com/fragrance/<slug>/` → `200`. Get the ip from `nslookup counterscent.com 1.1.1.1`, because the local router serves stale DNS. If the site cannot be reached, say so and rely on (1). A network failure is neither a pass nor a fail.
+3. **Commit B:** fill in the report's step 8 results. If dupes were added, run `cd P && node scripts/generate-listing-dates.mjs` now (it dates each listing from the commit that introduced it, so it only works after commit A) and stage `P/lib/data/listing-dates.generated.ts`. Commit as `Catalogue run YYYY-MM-DD: report` and push it as in step 7.
 
 ### 9. Report
 
-Write `P/catalogue-runs/YYYY-MM-DD.md` **in Turkish**, for the founder, plainly worded. It goes in the step 7 commit; a failed run pushes it alone. Sections:
+Write `P/catalogue-runs/YYYY-MM-DD.md` **in Turkish**, for the founder, plainly worded. Write it before step 7 (step 8 marked *bekliyor*), and complete it in step 8's commit B. A failed run pushes it alone. If you cannot push a report at all, the launcher pushes a short failure report for you. Sections:
 
 1. **Eklenenler:** each original (name, house, live URL, whether it has a photo and buy link) and each dupe (name → original, retailer's own claim, published score).
 2. **Araştırılıp eklenmeyenler:** each dropped original, and why (sources disagreed, flanker, ambiguous...).
@@ -173,3 +182,4 @@ Write `P/catalogue-runs/YYYY-MM-DD.md` **in Turkish**, for the founder, plainly 
 4. **Mağaza durumu:** each feed's fetch result (OK / 404 / refused), FragranceShop still silent, Perfumania crawl size, anything the scripts reported (orphans, failed images).
 5. **Kontroller:** step 6 and step 8 results, stated exactly (commands and outcomes).
 6. **Atlananlar:** anything skipped, and why.
+7. **Önerilen düzeltmeler:** anything in this runbook, a doc or a script you found wrong, as a proposal for the founder.
