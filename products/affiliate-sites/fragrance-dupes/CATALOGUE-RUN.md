@@ -48,7 +48,7 @@ cd P && node scripts/fetch-cj-feeds.mjs; echo "exit=$?"
 What each feed is for:
 - `perfumania` (CJ 17335854): its feed is now the full designer catalogue (6,010 rows on 2026-12-18), but Perfumania links and prices still come from its **storefront** via `ingest-perfumania.mjs` (step 2). Use the feed only to spot candidates.
 - `fragranceoutlet` (CJ 17353261): approved (founder, 2026-12-18) but **not wired**. It has no link registry entry and no ingest. Use it for candidate research and merchant health only. Never create links or images from it in this run.
-- `irfe` (CJ 17213922): health only.
+- `irfe` (CJ 17213922): health only. Its file names rotate daily and its mails are irregular, so a 404 here is expected: report it in one line and move on.
 - FragranceShop (CJ 16941446): its subscription has delivered nothing since September and its feed is not on disk, so `ingest-cj-feed.mjs` cannot run. Report it as still silent.
 
 ### 2. Refresh what the new entries depend on
@@ -79,7 +79,11 @@ Before adding, grep `lib/data/houses/` for the name and close spellings. The gua
 
 ### 4. Research each pyramid, and write the entry
 
-- **Two independent sources must agree** on top, heart and base. One is the house's own page; the other is a fragrance database or a retailer's description. They disagree, or give only marketing prose → **drop it** and record why (the J'adore L'Or rule). Never fill a tier from memory.
+- **Independent sources must agree** on top, heart and base:
+  - **the house's own page plus one** fragrance database or retailer description; or,
+  - when the house page is unreachable (404, 429, blocked) or publishes no tiers, **three** independent sources agreeing on every tier: major retailers or fragrance databases, not two shops of one group and not pages copying each other.
+  
+  They disagree, or give only marketing prose → **drop it** and record why (the J'adore L'Or rule). Never fill a tier from memory. The report names the sources each published pyramid rests on.
 - Facets, family, longevity and sillage are editorial estimates, written the way neighbouring entries in the same house file are written.
 - `priceUsd`/`bottleMl`: the retailer's bottle actually stocked, else the house's own US price.
 - Append to `P/lib/data/houses/<house>.ts`. A new house = new file + one line in `P/lib/data/references.ts`. For the shape of a correct addition, read `git show b3c645e -- P/lib/data/houses` (Mugler Alien) and `git show 6002fdd --stat`.
@@ -125,7 +129,7 @@ cd P && node scripts/check-affiliate-links.mjs; cd -       # sampled; no new har
 
 Then confirm `P/out/fragrance/<slug>/index.html` exists for every new original.
 
-`npm run build` alone is **not** the check. If something fails, fix it and run step 6 again. If it cannot be fixed, **push nothing**: run `git checkout -- . && git clean -fd`, then still write and push the report (step 9) saying what failed.
+`npm run build` alone is **not** the check. If the install fails on a network fetch (for example Google Fonts in `next/font`), run it once more before treating it as a failure. If something fails, fix it and run step 6 again. If it cannot be fixed, **push nothing**: run `git checkout -- . && git clean -fd`, then still write and push the report (step 9) saying what failed.
 
 **DRY RUN** (when the prompt says so): stop after step 6. Commit nothing, push nothing, and print the step 9 report as your final answer.
 

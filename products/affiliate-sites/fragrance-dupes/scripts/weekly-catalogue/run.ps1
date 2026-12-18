@@ -91,6 +91,8 @@ try {
     'mcp__hostinger-dns', 'mcp__hostinger-domains', 'mcp__hostinger-hosting', 'mcp__hostinger-vps', 'mcp__hostinger-email',
     'mcp__plugin_cloudflare_cloudflare'
   )
+  # No sub-agents: measured 2026-12-18, the dry run spawned one. Keep one agent, one transcript, one cost.
+  $deniedServers += @('Agent', 'Task')
   # Read-only Gmail: every tool that sends, changes, labels, trashes or downloads is refused by name.
   $gmailWrite = @(
     'send_message', 'reply', 'forward', 'create_draft', 'update_draft', 'delete_draft', 'get_draft', 'list_drafts',
