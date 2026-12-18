@@ -2,7 +2,7 @@
 
 **Founder decision, 2026-10-20:** every week, retire the **3 least important guides** and publish **3 new guides about perfume and dupes**, then deploy. Links to a retired guide are removed from every page that carried them.
 
-This file is the procedure. The cloud routine *Counterscent weekly guide rotation* runs it every Monday; a person running it by hand follows the same steps. Change the procedure here, not in the routine's prompt, so the change travels with the repo.
+This file is the procedure. The cloud routine *Counterscent weekly guide rotation* runs it every Monday; a person running it by hand follows the same steps. Change the procedure here, not in the routine's prompt, so the change travels with the repo. The catalogue itself (new originals and dupes) grows on **Thursdays** by a separate run on the founder's machine: `CATALOGUE-RUN.md`.
 
 ## Why it is shaped like this
 

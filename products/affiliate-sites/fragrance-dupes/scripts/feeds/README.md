@@ -9,6 +9,10 @@ feed file itself stays local.
 **These files do not travel with a clone.** If a script here fails with "feed not
 found", re-download it — from **Awin** for the `.csv` feeds, from **CJ** (Account →
 Subscriptions) for the 87-column `.txt` ones — rather than assuming it is broken.
+**CJ feeds download with one command since 2026-12-18:** `node scripts/fetch-cj-feeds.mjs`
+(needs the `CJ_DT_PASS` environment variable; known file names and expected advertiser ids live in
+`cj-subscriptions.json` here, the one tracked file besides this README). The weekly catalogue run
+(`CATALOGUE-RUN.md`) calls it every Thursday.
 **That failure is live right now:** `FragranceShop_com_-CJ_Product_Feed-shopping.txt`
 is NOT on disk, so `node scripts/ingest-cj-feed.mjs` with no arguments exits at the
 feed read and cannot reach its emit path at all. Anything that looks like "the
@@ -22,7 +26,8 @@ generated files are unchanged" is currently true only because nothing can be wri
 | `clone-of-perfume.csv[.gz]` | Awin advertiser **Clone of Perfume** (Awin ID **117395**), publisher 3064149. Approved 2026-09-03 | **11 rows**, all `currency=USD`. 86 columns. A **dupe house selling direct** — the brand ("The CLONE") and the shop are one company, so unlike Opulensi there is no reseller in between. **Tracking works.** 9 of the 11 rows became listings. |
 | `aromapassions.csv[.gz]` | Awin advertiser **AromaPassions** (Awin ID **34989**), publisher 3064149. Approved 2026-09-03 | **230 rows**, all `currency=USD`. 86 columns. A **dupe house selling direct**, like Clone of Perfume. **Tracking works** (verified 2026-09-04). Every product names its own inspiration in `product_name`. **14 listings shipped 2026-09-04**, all on originals that had no alternative. **The stalest feed here — its prices, its stock, its sizes AND its image URLs are all wrong; see below.** |
 | `my-perfume-shop.csv[.gz]` | Awin advertiser **My Perfume Shop** (Awin ID **106089**), publisher 3064149, delivered via `sftp://datafeeds.shareasale.com/Awin/161226/feed.zip` | ~9,844 rows, all `currency=USD`. 35 columns. Genuine designer fragrances — **originals-side**, not a dupe house. **Programme is CLOSED for tracking — do not ship buy links from this feed.** |
-| `Perfumania_com-Like_product_feed_Aug_2026-shopping.txt` + `feedparfumania-shopping-20260908.zip` | CJ advertiser **Perfumania.com** (CJ ID **17335854**), publisher 101873278. Approved on CJ, feed delivered 2026-09-08 | **66 rows**, all `currency=USD`. 87 columns, TAB-delimited. **Perfumania's own house dupe line, not its designer catalogue** — zero third-party brands, so it unblocks none of the 26 missing references it was queued for. **Nothing is wired from it and nothing should be** until the traps below are answered: the real price is in `SALE_PRICE` (`PRICE` is 0.00 on 53 rows), no row declares an inspiration, and prices run $65–$206 for a dupe. See its section below. |
+| `perfumania-<yyyymmdd>/Perfumania_com-Like_product_feed_Aug_2026-shopping.txt` | CJ advertiser **Perfumania.com** (CJ ID **17335854**), publisher 101873278. Subscription **feedparfumania** (ID **321049**), daily | **Re-measured 2026-12-18: 6,010 rows, 504 brands. The feed is now Perfumania's full designer catalogue**, not the 66-row house dupe line it was on 2026-09-08 (that history is in its section below). Still **not wired**: `pm-*` data comes from the storefront through `scripts/ingest-perfumania.mjs`, and the weekly run uses this feed only to spot candidates. |
+| `fragranceoutlet-<yyyymmdd>/The_Fragrance_Outlet-Like_product_feed_sep_2026-shopping.txt` | CJ advertiser **The Fragrance Outlet** (CJ ID **17353261**), publisher 101873278. Subscription **fragranceOutlet** (ID **322160**), daily. **Approved** (founder, 2026-12-18) | 6,444 rows, 462 brands, `LAST_UPDATED` 2026-12-17. Genuine designer stock, originals-side. **Not wired**: no link registry entry, no ingest, no images. Wiring it as a third originals merchant is its own task. |
 | `irfe-shopping-20261004.zip` + `irfe-20261004/IRFE-IRFE_PRODUCTS-shopping.txt` | CJ advertiser **IRFE** (CJ ID **17213922**), publisher 101873278. Subscription **"IRFE PRODUCTS"** (ID **322161**, CID **8058200**), **DAILY** schedule. Delivered 2026-10-04 | **20 rows**, all `currency=USD`. 87 columns, TAB-delimited. **A single niche fragrance HOUSE selling only its own compositions** — `BRAND` is `IRFE` on all 20 rows. It prices none of our 217 references, cites no designer original, and no dupe house we carry makes an alternative to it, so **it unblocks nothing in either direction.** Nothing is wired from it, nothing should be, and `17213922` is deliberately absent from every link-id registry. The **freshest feed this project has had** (`LAST_UPDATED` 2026-10-03, one day old on arrival) and the cleanest — which is the point of its section below. |
 
 ## Which feed backs what
@@ -35,10 +40,10 @@ Counts measured 2026-09-04; recompute rather than trusting them.
 | `lib/data/feed-images.generated.ts` (156 reference images) | my-perfume-shop | `scripts/fetch-feed-images.mjs` |
 | `lib/data/dupe-images.generated.ts` (**53** dupe images: 30 opulensi + 9 clone-of-perfume + 14 aromapassions) | opulensi, clone-of-perfume **and** aromapassions | `scripts/fetch-dupe-images.mjs` |
 | the **53** real entries in `lib/affiliate-links.ts` (30 opulensi + 9 clone-of-perfume + 14 aromapassions) | all three dupe feeds | hand-written from feed rows, each traced first |
-| **nothing at all** | Perfumania's CJ feed, **IRFE's CJ feed** | — |
+| **nothing at all** | Perfumania's CJ feed, **IRFE's CJ feed**, **The Fragrance Outlet's CJ feed** | — |
 
-**That last row is load-bearing and is meant to stay.** Two of the files in the table above back no
-output, each for its own reason (below), and an absent row would read as an omission rather than a
+**That last row is load-bearing and is meant to stay.** Three of the files in the table above back no
+output, each for its own reason (above and below), and an absent row would read as an omission rather than a
 decision. Perfumania *does* back `pm-*` data, but off its **storefront** via
 `scripts/ingest-perfumania.mjs`, never off its feed. IRFE backs nothing by any route.
 
