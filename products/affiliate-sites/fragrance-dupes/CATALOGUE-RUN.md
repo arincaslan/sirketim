@@ -42,7 +42,7 @@ cd P && node scripts/fetch-cj-feeds.mjs; echo "exit=$?"
 ```
 
 - `OK <slug> <rows> rows <path>` per feed that arrived and was verified.
-- **Exit 2** (a `404 <slug> <subscriptionId> ...` line): CJ renamed the file. For each 404, `search_threads` with `from:datatransfer@cj.com <subscriptionId>`, `get_message` on the newest, take the `.zip` file name, and retry: `node scripts/fetch-cj-feeds.mjs --only <slug> --file <slug>=<name>`. If Gmail is unavailable, or no mail names a file, record it for the report and go on.
+- **Exit 2** (a `404 <slug> <subscriptionId> ...` line): CJ renamed the file. For each 404 **except `irfe`** (expected, see below), `search_threads` with `from:datatransfer@cj.com <subscriptionId>`, `get_message` on the newest, take the `.zip` file name, and retry: `node scripts/fetch-cj-feeds.mjs --only <slug> --file <slug>=<name>`. If Gmail is unavailable, or no mail names a file, record it for the report and go on.
 - **Exit 1 or 3:** credential problem or refused download. Do not retry in a loop. Skip what needs that feed, and say so in the report.
 
 What each feed is for:
@@ -58,6 +58,8 @@ cd P && node scripts/ingest-perfumania.mjs --refresh
 ```
 
 This re-crawls the storefront and rewrites `lib/data/pm-*.generated.ts`. It changes Perfumania's prices, so **set `"Perfumania.com"` in `lib/price-dates.ts` to today** in the same commit. If the crawl fails, restore the generated files **from the repo root** (`git checkout -- P/lib/data`) and go on without new Perfumania-stocked originals. Your shell keeps its working directory between commands: check `pwd` before any command with a `P/` path.
+
+Then compare the links: `git diff --stat P/lib/data/pm-links.generated.ts P/lib/data/pm-shop-links.generated.ts`, and list every `pm-`/`pmshop-` id that disappeared. A product Perfumania stopped selling should lose its button, so a few drops are normal; **name each one in the report** (section 4). **More than 10 drops in one run means the crawl went wrong:** restore the generated files from the repo root, keep the old Perfumania date, and report it.
 
 ### 3. Choose originals: at most 10
 
@@ -84,6 +86,8 @@ Before adding, grep `lib/data/houses/` for the name and close spellings. The gua
   - when the house page is unreachable (404, 429, blocked) or publishes no tiers, **three** independent sources agreeing on every tier: major retailers or fragrance databases, not two shops of one group and not pages copying each other.
   
   They disagree, or give only marketing prose → **drop it** and record why (the J'adore L'Or rule). Never fill a tier from memory. The report names the sources each published pyramid rests on.
+- **Read sources verbatim.** WebFetch returns a model's summary of a page, which is not a source. Get the page text with `curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" <url>` and read the notes from it. On a 429, wait for its `Retry-After` (at most 2 minutes) and try once more.
+- **What this machine could reach, measured in the 2026-12-18 dry runs:** Selfridges, Harrods, Liberty, John Lewis, Harry Rosen, Dillard's, Space NK, Fwrd. Blocked or useless: Parfumo (403), tomford.com and Creed's boutique (429), byredo.com (404), louisvuitton.com and burberry.com (no tiers). Prefer candidates whose pyramid those reachable sources publish. Update nothing here; report what you found reachable or blocked.
 - Facets, family, longevity and sillage are editorial estimates, written the way neighbouring entries in the same house file are written.
 - `priceUsd`/`bottleMl`: the retailer's bottle actually stocked, else the house's own US price.
 - Append to `P/lib/data/houses/<house>.ts`. A new house = new file + one line in `P/lib/data/references.ts`. For the shape of a correct addition, read `git show b3c645e -- P/lib/data/houses` (Mugler Alien) and `git show 6002fdd --stat`.
