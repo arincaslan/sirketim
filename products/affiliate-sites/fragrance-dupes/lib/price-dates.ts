@@ -31,7 +31,7 @@
  */
 const PRICE_READ_ON: Record<string, string> = {
   "FragranceShop.com": "2026-09-20",
-  "Perfumania.com": "2026-09-09",
+  "Perfumania.com": "2026-12-25",
   IRFE: "2026-10-04",
   "Opulensi Perfumes": "2026-09-03",
   "Clone of Perfume": "2026-09-03",

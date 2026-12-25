@@ -3,8 +3,8 @@
  * Written by scripts/ingest-perfumania.mjs. One entry per shop product on
  * /originals, keyed `pmshop-<handle>`.
  *
- * Generated: 2026-09-09T10:45:54.799Z
- * Entries:   245
+ * Generated: 2026-12-25T07:24:12.305Z
+ * Entries:   248
  *
  * Keyed apart from both `original-` (FragranceShop) and `pm-` (Perfumania's
  * reference-matched links) so no merchant's links can overwrite another's in
@@ -98,13 +98,6 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fangel-elixir-perfume-for-women",
     subId: "pmshop__angel-elixir-perfume-for-women",
     label: "Perfumania.com - Thierry Mugler Angel Elixir Perfume",
-  },
-  "pmshop-another-13-perfume": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fanother-13-perfume",
-    subId: "pmshop__another-13-perfume",
-    label: "Perfumania.com - Le Labo Another 13 Perfume",
   },
   "pmshop-arabians-cologne-for-men": {
     network: "cj",
@@ -463,13 +456,6 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     subId: "pmshop__declaration-by-cartier-for-men-eau-de-parfum-spray",
     label: "Perfumania.com - Cartier Declaration Cologne",
   },
-  "pmshop-delina-eau-de-parfum-spray-for-women-by-parfums-de-marly": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fdelina-eau-de-parfum-spray-for-women-by-parfums-de-marly",
-    subId: "pmshop__delina-eau-de-parfum-spray-for-women-by-parfums-de-marly",
-    label: "Perfumania.com - Parfums de Marly Delina Perfume",
-  },
   "pmshop-devotion-cologne": {
     network: "cj",
     merchantId: "17335854",
@@ -483,6 +469,13 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fdior-addict-eau-de-parfum-spray-for-women",
     subId: "pmshop__dior-addict-eau-de-parfum-spray-for-women",
     label: "Perfumania.com - Christian Dior Addict Perfume",
+  },
+  "pmshop-dior-homme-intense-eau-de-parfum-spray-for-men-by-dior": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fdior-homme-intense-eau-de-parfum-spray-for-men-by-dior",
+    subId: "pmshop__dior-homme-intense-eau-de-parfum-spray-for-men-by-dior",
+    label: "Perfumania.com - Christian Dior Homme Intense Cologne",
   },
   "pmshop-dior-miss-dior-cherie-womens-eau-de-parfum-spray": {
     network: "cj",
@@ -546,6 +539,13 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fdonna-eau-de-parfum-spray-for-women-by-valentino",
     subId: "pmshop__donna-eau-de-parfum-spray-for-women-by-valentino",
     label: "Perfumania.com - Valentino Donna Perfume",
+  },
+  "pmshop-dylan-blush-pink-perfume": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fdylan-blush-pink-perfume",
+    subId: "pmshop__dylan-blush-pink-perfume",
+    label: "Perfumania.com - Versace Dylan Blush Pink Perfume",
   },
   "pmshop-eau-fraiche-extreme-cologne": {
     network: "cj",
@@ -638,13 +638,6 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     subId: "pmshop__forever-wanted-absolu-cologne",
     label: "Perfumania.com - Azzaro Forever Wanted Absolu Cologne",
   },
-  "pmshop-forever-wanted-elixir-eau-de-parfum": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fforever-wanted-elixir-eau-de-parfum",
-    subId: "pmshop__forever-wanted-elixir-eau-de-parfum",
-    label: "Perfumania.com - Azzaro Forever Wanted Elixir Cologne",
-  },
   "pmshop-giorgio-armani-acqua-di-gio-eau-de-parfum-for-men": {
     network: "cj",
     merchantId: "17335854",
@@ -715,6 +708,13 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     subId: "pmshop__good-girl-gone-bad-perfume",
     label: "Perfumania.com - Kilian Good Girl Gone Bad Perfume",
   },
+  "pmshop-good-girl-jasmine-absolute-perfume": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fgood-girl-jasmine-absolute-perfume",
+    subId: "pmshop__good-girl-jasmine-absolute-perfume",
+    label: "Perfumania.com - Carolina Herrera Good Girl Jasmine Absolute Perfume",
+  },
   "pmshop-gucci-bamboo-womens-eau-de-parfum-spray": {
     network: "cj",
     merchantId: "17335854",
@@ -777,6 +777,13 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fgypsy-water-perfume",
     subId: "pmshop__gypsy-water-perfume",
     label: "Perfumania.com - Byredo Gypsy Water Perfume",
+  },
+  "pmshop-hacivat-x-unisex-fragrance": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fhacivat-x-unisex-fragrance",
+    subId: "pmshop__hacivat-x-unisex-fragrance",
+    label: "Perfumania.com - Nishane Hacivat X Unisex Fragrance",
   },
   "pmshop-her-elixir-perfume": {
     network: "cj",
@@ -916,7 +923,7 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     merchantId: "17335854",
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fla-belle-eau-de-parfum-spray-for-women-by-jean-paul-gaultier",
     subId: "pmshop__la-belle-eau-de-parfum-spray-for-women-by-jean-paul-gaultier",
-    label: "Perfumania.com - Jean Paul Gaultier La Belle Eau De Parfum",
+    label: "Perfumania.com - Jean Paul Gaultier La Belle Perfume",
   },
   "pmshop-la-belle-paradise-garden-eau-de-parfum": {
     network: "cj",
@@ -924,6 +931,13 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fla-belle-paradise-garden-eau-de-parfum",
     subId: "pmshop__la-belle-paradise-garden-eau-de-parfum",
     label: "Perfumania.com - Jean Paul Gaultier La Belle Paradise Garden Perfume",
+  },
+  "pmshop-la-bomba-intensa-perfume": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fla-bomba-intensa-perfume",
+    subId: "pmshop__la-bomba-intensa-perfume",
+    label: "Perfumania.com - Carolina Herrera La Bomba Intensa Perfume",
   },
   "pmshop-la-bomba-perfume": {
     network: "cj",
@@ -1036,6 +1050,20 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Flibre-berry-crush-perfume",
     subId: "pmshop__libre-berry-crush-perfume",
     label: "Perfumania.com - Yves Saint Laurent Libre Berry Crush Perfume",
+  },
+  "pmshop-light-blue-capri-in-love-cologne": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Flight-blue-capri-in-love-cologne",
+    subId: "pmshop__light-blue-capri-in-love-cologne",
+    label: "Perfumania.com - Dolce and Gabbana Light Blue Capri in Love Cologne",
+  },
+  "pmshop-light-blue-capri-in-love-perfume": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Flight-blue-capri-in-love-perfume",
+    subId: "pmshop__light-blue-capri-in-love-perfume",
+    label: "Perfumania.com - Dolce and Gabbana Light Blue Capri in Love Perfume",
   },
   "pmshop-light-blue-cologne": {
     network: "cj",
@@ -1282,13 +1310,6 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     subId: "pmshop__paradigme-cologne",
     label: "Perfumania.com - Prada Paradigme Cologne",
   },
-  "pmshop-paradoxe-eau-de-parfum-spray-for-women-by-prada": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fparadoxe-eau-de-parfum-spray-for-women-by-prada",
-    subId: "pmshop__paradoxe-eau-de-parfum-spray-for-women-by-prada",
-    label: "Perfumania.com - Prada Paradoxe Perfume",
-  },
   "pmshop-paradoxe-intense-perfume": {
     network: "cj",
     merchantId: "17335854",
@@ -1408,13 +1429,6 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     subId: "pmshop__rose-prick-eau-de-parfum-for-women-by-tom-ford",
     label: "Perfumania.com - Tom Ford Rose Prick Perfume",
   },
-  "pmshop-santal-33-perfume-for-women": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fsantal-33-perfume-for-women",
-    subId: "pmshop__santal-33-perfume-for-women",
-    label: "Perfumania.com - Le Labo Santal 33 Perfume",
-  },
   "pmshop-sauvage-elixir-cologne-for-men": {
     network: "cj",
     merchantId: "17335854",
@@ -1464,6 +1478,13 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     subId: "pmshop__soleil-de-capri-perfume-for-women",
     label: "Perfumania.com - Montale Soleil De Capri Perfume",
   },
+  "pmshop-spicebomb-dark-leather-cologne": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fspicebomb-dark-leather-cologne",
+    subId: "pmshop__spicebomb-dark-leather-cologne",
+    label: "Perfumania.com - Viktor & Rolf Spicebomb Dark Leather Cologne",
+  },
   "pmshop-super-cedar-perfume": {
     network: "cj",
     merchantId: "17335854",
@@ -1477,13 +1498,6 @@ export const PM_SHOP_LINKS: Record<string, AffiliateLinkEntry> = {
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fterre-dhermes-intense-cologne",
     subId: "pmshop__terre-dhermes-intense-cologne",
     label: "Perfumania.com - Hermes Terre D'Hermes Intense Cologne",
-  },
-  "pmshop-the-noir-29-perfume": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fthe-noir-29-perfume",
-    subId: "pmshop__the-noir-29-perfume",
-    label: "Perfumania.com - Le Labo The Noir 29 Perfume",
   },
   "pmshop-tom-ford-beau-de-jour-eau-de-parfum-spray-for-men-by-tom-ford": {
     network: "cj",

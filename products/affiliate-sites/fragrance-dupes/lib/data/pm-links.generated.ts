@@ -4,8 +4,8 @@
  * Perfumania.com actually stocks, keyed by the `original-<slug>` id the
  * reference already declares in lib/data/houses/.
  *
- * Generated: 2026-09-09T10:45:54.745Z
- * Entries:   123
+ * Generated: 2026-12-25T07:24:12.221Z
+ * Entries:   119
  *
  * KEYED `pm-<slug>`, NOT `original-<slug>`, AND THAT IS LOAD-BEARING.
  * FragranceShop already owns `original-<slug>` for 116 references, and 91 of
@@ -375,33 +375,19 @@ export const PM_ORIGINAL_LINKS: Record<string, AffiliateLinkEntry> = {
     subId: "pm__le-beau",
     label: "Perfumania.com - Jean Paul Gaultier Le Beau Cologne",
   },
+  "pm-la-belle": {
+    network: "cj",
+    merchantId: "17335854",
+    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fla-belle-eau-de-parfum-spray-for-women-by-jean-paul-gaultier",
+    subId: "pm__la-belle",
+    label: "Perfumania.com - Jean Paul Gaultier La Belle Perfume",
+  },
   "pm-angels-share": {
     network: "cj",
     merchantId: "17335854",
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fa-night-in-shanghai-back-to-black-aphrodisiac-eau-de-parfum-spray-unisex-by-kilian",
     subId: "pm__angels-share",
     label: "Perfumania.com - Kilian Angels' Share Unisex Fragrance",
-  },
-  "pm-santal-33": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fsantal-33-perfume-for-women",
-    subId: "pm__santal-33",
-    label: "Perfumania.com - Le Labo Santal 33 Perfume",
-  },
-  "pm-another-13": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fanother-13-perfume",
-    subId: "pm__another-13",
-    label: "Perfumania.com - Le Labo Another 13 Perfume",
-  },
-  "pm-the-noir-29": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fthe-noir-29-perfume",
-    subId: "pm__the-noir-29",
-    label: "Perfumania.com - Le Labo The Noir 29 Perfume",
   },
   "pm-baccarat-rouge-540": {
     network: "cj",
@@ -438,19 +424,12 @@ export const PM_ORIGINAL_LINKS: Record<string, AffiliateLinkEntry> = {
     subId: "pm__good-girl",
     label: "Perfumania.com - Carolina Herrera Good Girl Perfume",
   },
-  "pm-la-vie-est-belle": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Flancome-la-vie-est-belle-perfume-eau-de-parfum-for-women",
-    subId: "pm__la-vie-est-belle",
-    label: "Perfumania.com - Lancome La Vie Est Belle Perfume",
-  },
   "pm-flowerbomb": {
     network: "cj",
     merchantId: "17335854",
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fviktor-and-rolf-flowerbomb-perfume-womens-edp",
     subId: "pm__flowerbomb",
-    label: "Perfumania.com - Viktor & Rolf Flowerbomb Perfume",
+    label: "Perfumania.com - Viktor&Rolf Flowerbomb Perfume",
   },
   "pm-angel": {
     network: "cj",
@@ -689,13 +668,6 @@ export const PM_ORIGINAL_LINKS: Record<string, AffiliateLinkEntry> = {
     deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fpegasus-eau-de-parfum-for-men-by-parfums-de-marly",
     subId: "pm__pegasus",
     label: "Perfumania.com - Parfums de Marly Pegasus Cologne",
-  },
-  "pm-delina": {
-    network: "cj",
-    merchantId: "17335854",
-    deepLink: "https://www.dpbolvw.net/click-101873278-17335854?url=https%3A%2F%2Fperfumania.com%2Fproducts%2Fdelina-eau-de-parfum-spray-for-women-by-parfums-de-marly",
-    subId: "pm__delina",
-    label: "Perfumania.com - Parfums de Marly Delina Perfume",
   },
   "pm-percival": {
     network: "cj",

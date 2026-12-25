@@ -8,8 +8,8 @@
  * slug - these are shop products we have not researched. Reference-backed
  * products are absent here on purpose; their picture lives in PM_IMAGES.
  *
- * Generated: 2026-09-09T10:48:37.685Z
- * Images:    192
+ * Generated: 2026-12-25T07:43:14.290Z
+ * Images:    201
  */
 
 export const PM_SHOP_IMAGES: Record<string, string> = {
@@ -64,6 +64,7 @@ export const PM_SHOP_IMAGES: Record<string, string> = {
   "crystal-emerald-pour-femme-perfume": "/images/originals-pm/crystal-emerald-pour-femme-perfume.webp",
   "declaration-by-cartier-for-men-eau-de-parfum-spray": "/images/originals-pm/declaration-by-cartier-for-men-eau-de-parfum-spray.webp",
   "devotion-cologne": "/images/originals-pm/devotion-cologne.webp",
+  "dior-homme-intense-eau-de-parfum-spray-for-men-by-dior": "/images/originals-pm/dior-homme-intense-eau-de-parfum-spray-for-men-by-dior.avif",
   "divine-eau-de-parfum": "/images/originals-pm/divine-eau-de-parfum.webp",
   "divine-elixir-parfum": "/images/originals-pm/divine-elixir-parfum.webp",
   "divine-le-parfum": "/images/originals-pm/divine-le-parfum.webp",
@@ -72,6 +73,7 @@ export const PM_SHOP_IMAGES: Record<string, string> = {
   "donna-born-in-roma-extradose-perfume": "/images/originals-pm/donna-born-in-roma-extradose-perfume.webp",
   "donna-born-in-roma-purple-melancholia-perfume": "/images/originals-pm/donna-born-in-roma-purple-melancholia-perfume.webp",
   "donna-eau-de-parfum-spray-for-women-by-valentino": "/images/originals-pm/donna-eau-de-parfum-spray-for-women-by-valentino.webp",
+  "dylan-blush-pink-perfume": "/images/originals-pm/dylan-blush-pink-perfume.avif",
   "eau-fraiche-extreme-cologne": "/images/originals-pm/eau-fraiche-extreme-cologne.webp",
   "eros-cologne-for-men": "/images/originals-pm/eros-cologne-for-men.webp",
   "eros-najim-cologne": "/images/originals-pm/eros-najim-cologne.webp",
@@ -93,11 +95,13 @@ export const PM_SHOP_IMAGES: Record<string, string> = {
   "good-fortune-eau-de-parfum-for-women-by-viktor-rolf": "/images/originals-pm/good-fortune-eau-de-parfum-for-women-by-viktor-rolf.webp",
   "good-girl-blush-elixir-eau-de-parfum": "/images/originals-pm/good-girl-blush-elixir-eau-de-parfum.webp",
   "good-girl-gone-bad-perfume": "/images/originals-pm/good-girl-gone-bad-perfume.webp",
+  "good-girl-jasmine-absolute-perfume": "/images/originals-pm/good-girl-jasmine-absolute-perfume.avif",
   "gucci-guilty-pour-femme-by-gucci-for-women-eau-de-parfum-spray": "/images/originals-pm/gucci-guilty-pour-femme-by-gucci-for-women-eau-de-parfum-spray.webp",
   "guilty-cologne-for-men": "/images/originals-pm/guilty-cologne-for-men.webp",
   "guilty-elixir-de-parfum-spray-for-men-by-gucci": "/images/originals-pm/guilty-elixir-de-parfum-spray-for-men-by-gucci.webp",
   "guilty-elixir-de-parfum-spray-for-women-by-gucci": "/images/originals-pm/guilty-elixir-de-parfum-spray-for-women-by-gucci.webp",
   "guilty-intense-perfume-for-women": "/images/originals-pm/guilty-intense-perfume-for-women.webp",
+  "hacivat-x-unisex-fragrance": "/images/originals-pm/hacivat-x-unisex-fragrance.avif",
   "her-perfume": "/images/originals-pm/her-perfume.webp",
   "her-petals-perfume-for-women": "/images/originals-pm/her-petals-perfume-for-women.webp",
   "idole-nectar-eau-de-parfum": "/images/originals-pm/idole-nectar-eau-de-parfum.webp",
@@ -113,6 +117,7 @@ export const PM_SHOP_IMAGES: Record<string, string> = {
   "k-cologne-for-men": "/images/originals-pm/k-cologne-for-men.webp",
   "la-belle-eau-de-parfum-spray-for-women-by-jean-paul-gaultier": "/images/originals-pm/la-belle-eau-de-parfum-spray-for-women-by-jean-paul-gaultier.webp",
   "la-belle-paradise-garden-eau-de-parfum": "/images/originals-pm/la-belle-paradise-garden-eau-de-parfum.webp",
+  "la-bomba-intensa-perfume": "/images/originals-pm/la-bomba-intensa-perfume.avif",
   "la-bomba-perfume": "/images/originals-pm/la-bomba-perfume.webp",
   "la-femme-eau-de-parfum-spray-for-women-by-prada": "/images/originals-pm/la-femme-eau-de-parfum-spray-for-women-by-prada.jpg",
   "la-nuit-de-lhomme-for-men-by-yves-saint-laurent-eau-de-parfum-spray": "/images/originals-pm/la-nuit-de-lhomme-for-men-by-yves-saint-laurent-eau-de-parfum-spray.webp",
@@ -128,6 +133,8 @@ export const PM_SHOP_IMAGES: Record<string, string> = {
   "lhomme-le-parfum-eau-de-parfum-spray-by-yves-saint-laurent": "/images/originals-pm/lhomme-le-parfum-eau-de-parfum-spray-by-yves-saint-laurent.webp",
   "libre-absolu-platine-eau-de-parfum": "/images/originals-pm/libre-absolu-platine-eau-de-parfum.webp",
   "libre-berry-crush-perfume": "/images/originals-pm/libre-berry-crush-perfume.webp",
+  "light-blue-capri-in-love-cologne": "/images/originals-pm/light-blue-capri-in-love-cologne.avif",
+  "light-blue-capri-in-love-perfume": "/images/originals-pm/light-blue-capri-in-love-perfume.avif",
   "light-blue-cologne": "/images/originals-pm/light-blue-cologne.webp",
   "light-blue-perfume": "/images/originals-pm/light-blue-perfume.webp",
   "love-story-eau-de-parfum-spray-for-women-by-chloe": "/images/originals-pm/love-story-eau-de-parfum-spray-for-women-by-chloe.webp",
@@ -176,6 +183,7 @@ export const PM_SHOP_IMAGES: Record<string, string> = {
   "si-intense-perfume": "/images/originals-pm/si-intense-perfume.webp",
   "si-passione-intense-eau-de-parfum-spray-for-women-by-giorgio-armani": "/images/originals-pm/si-passione-intense-eau-de-parfum-spray-for-women-by-giorgio-armani.webp",
   "soleil-de-capri-perfume-for-women": "/images/originals-pm/soleil-de-capri-perfume-for-women.webp",
+  "spicebomb-dark-leather-cologne": "/images/originals-pm/spicebomb-dark-leather-cologne.avif",
   "super-cedar-perfume": "/images/originals-pm/super-cedar-perfume.webp",
   "terre-dhermes-intense-cologne": "/images/originals-pm/terre-dhermes-intense-cologne.webp",
   "tom-ford-beau-de-jour-eau-de-parfum-spray-for-men-by-tom-ford": "/images/originals-pm/tom-ford-beau-de-jour-eau-de-parfum-spray-for-men-by-tom-ford.webp",

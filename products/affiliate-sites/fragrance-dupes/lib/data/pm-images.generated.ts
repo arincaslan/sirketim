@@ -11,7 +11,7 @@
  * houses FragranceShop does not carry at all. lib/data/references.ts resolves
  * CJ_IMAGES first, then these, then FEED_IMAGES.
  *
- * Generated: 2026-09-09T10:12:03.252Z
+ * Generated: 2026-12-25T07:43:09.643Z
  * Images:    6
  */
 
