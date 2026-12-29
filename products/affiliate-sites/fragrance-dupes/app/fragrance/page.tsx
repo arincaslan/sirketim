@@ -33,7 +33,7 @@ function slugifyBrand(brand: string): string {
 
 export const metadata: Metadata = {
   title: "The Fragrance Catalog",
-  description: `Every original fragrance in our catalog, browsable by house - ${REFERENCES.length} researched entries across ${getReferencesByBrand().length} houses, each with its full note pyramid, facet profile, and price per ml.`,
+  description: `Every original fragrance in our catalog, browsable by house - ${REFERENCES.length} researched entries across ${getReferencesByBrand().length} houses, each with its notes, facet profile, and price per ml.`,
   alternates: { canonical: "/fragrance" },
 };
 
@@ -87,7 +87,9 @@ export default function FragranceCatalogPage() {
         <h1 className="font-display text-fluid-h1">The Fragrance Catalog</h1>
         <p className="max-w-[60ch] text-lg text-muted-foreground">
           {REFERENCES.length} originals we&apos;ve researched, across {groups.length} houses -
-          full note pyramid, facet profile, and price per ml for each. Already know which
+          note pyramid, facet profile, and price per ml for each (for houses that publish no
+          pyramid, such as Louis Vuitton, the tiers are ours and their pages say so). Already
+          know which
           one you&apos;re comparing?{" "}
           <Link href="/dupe-finder/" className="text-primary underline underline-offset-4">
             Go straight to the Dupe Finder

@@ -48,6 +48,16 @@ export function SpecPanel({
           <NoteColumn label={reference.name} accent="reference" notes={reference.notes} />
           <NoteColumn label={dupe.name} accent="dupe" notes={dupe.notes} />
         </div>
+        {/* Same disclosure as the /fragrance page, shorter: the columns above
+            show OUR tiering for a house that publishes none, side by side with
+            a seller's, and must not read as the house's own pyramid. */}
+        {reference.imputedPyramid && (
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {reference.brand} publishes no note pyramid for {reference.name}; the notes are as{" "}
+            {reference.imputedPyramid.notesListedBy.join(" and ")} list them, and their split into
+            top, heart and base is our own assessment, not {`${reference.brand}'s`}.
+          </p>
+        )}
       </section>
 
       <div className="h-px bg-border" />

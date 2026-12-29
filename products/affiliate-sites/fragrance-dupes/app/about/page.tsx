@@ -89,7 +89,11 @@ export default function AboutPage() {
             only a flat note list and we had to decide ourselves which notes
             are top, heart and base, 10 points are subtracted before that
             ceiling applies: our own split can be arranged to flatter a score
-            in a way a seller&apos;s own published pyramid cannot.
+            in a way a seller&apos;s own published pyramid cannot. The same
+            applies when the original&apos;s house publishes no pyramid of its
+            own (Louis Vuitton, for example): we tier its listed notes
+            ourselves, say so on its page, and subtract the same 10 points,
+            once, even if the listing&apos;s split was ours too.
           </p>
 
           <h3 className="mt-12 font-display text-2xl">Where the data comes from</h3>

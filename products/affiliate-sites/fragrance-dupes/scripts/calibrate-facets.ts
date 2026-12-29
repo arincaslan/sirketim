@@ -108,9 +108,9 @@ for (const d of DUPES) {
   const withDerived = { ...d, facets: dd };
   const refDerived = { ...ref, facets: rd };
 
-  A.push(getPublishedScore(computeSimilarity(ref, d), d));
-  B.push(getPublishedScore(computeSimilarity(ref, withDerived), withDerived));
-  C.push(getPublishedScore(computeSimilarity(refDerived, withDerived), withDerived));
+  A.push(getPublishedScore(computeSimilarity(ref, d), d, ref));
+  B.push(getPublishedScore(computeSimilarity(ref, withDerived), withDerived, ref));
+  C.push(getPublishedScore(computeSimilarity(refDerived, withDerived), withDerived, refDerived));
 
   gapHand.push(mean(KEYS.map((k) => Math.abs(ref.facets[k] - d.facets[k]))));
   gapDerived.push(mean(KEYS.map((k) => Math.abs(rd[k] - dd[k]))));

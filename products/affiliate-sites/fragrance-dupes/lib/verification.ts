@@ -120,13 +120,25 @@ export function isVerbatimCopy(reference: ReferenceFragrance, dupe: DupeCandidat
   return notesAreVerbatim(reference.notes, dupe.notes) && facetsAreVerbatim(reference.facets, dupe.facets);
 }
 
-/** Subtracts IMPUTED_PYRAMID_PENALTY when dupe.pyramidSource === "imputed",
- *  floored at 0. Exported so lib/catalog.ts's ranking tie-break can use the
- *  same honesty-adjusted number the published score is built from, rather
- *  than the pure formula output a copied or self-imputed pyramid could still
- *  flatter. */
-export function applyPyramidPenalty(rawScore: number, dupe: DupeCandidate): number {
-  return dupe.pyramidSource === "imputed" ? Math.max(0, rawScore - IMPUTED_PYRAMID_PENALTY) : rawScore;
+/** True when either side of the comparison has a tier split we assigned
+ *  ourselves: the listing (dupe.pyramidSource "imputed") or, since
+ *  2026-12-18, the original (reference.imputedPyramid, set for houses such as
+ *  Louis Vuitton that publish no pyramid). Either way the score rests on our
+ *  split, so the penalty applies - once, not once per side, because it prices
+ *  our confidence in the comparison, and one invented split is already enough
+ *  to make that confidence lower. */
+function pyramidIsOurs(dupe: DupeCandidate, reference: ReferenceFragrance): boolean {
+  return dupe.pyramidSource === "imputed" || reference.imputedPyramid != null;
+}
+
+/** Subtracts IMPUTED_PYRAMID_PENALTY when either pyramid's tiers are ours
+ *  (see pyramidIsOurs), floored at 0. Exported so lib/catalog.ts's ranking
+ *  tie-break can use the same honesty-adjusted number the published score is
+ *  built from, rather than the pure formula output a copied or self-imputed
+ *  pyramid could still flatter. Takes the reference as a REQUIRED argument so
+ *  no call site can score against an imputed original without the penalty. */
+export function applyPyramidPenalty(rawScore: number, dupe: DupeCandidate, reference: ReferenceFragrance): number {
+  return pyramidIsOurs(dupe, reference) ? Math.max(0, rawScore - IMPUTED_PYRAMID_PENALTY) : rawScore;
 }
 
 /**
@@ -142,8 +154,8 @@ export function applyPyramidPenalty(rawScore: number, dupe: DupeCandidate): numb
  * them would make the next adjustment land in whichever one the author happened
  * to be looking at.
  */
-export function getPreCeilingScore(rawScore: number, dupe: DupeCandidate): number {
-  return applyPyramidPenalty(rawScore, dupe);
+export function getPreCeilingScore(rawScore: number, dupe: DupeCandidate, reference: ReferenceFragrance): number {
+  return applyPyramidPenalty(rawScore, dupe, reference);
 }
 
 /**
@@ -155,7 +167,8 @@ export function getPreCeilingScore(rawScore: number, dupe: DupeCandidate): numbe
  * Order of operations, decided 2026-09-08 (PRODUCER-PROGRAM.md §7) and
  * shortened on 2026-09-18 when the founder-override step was removed:
  *  1. IMPUTED_PYRAMID_PENALTY is subtracted when the listing's note-tier split
- *     was ours, not the seller's.
+ *     was ours, not the seller's - or, since 2026-12-18, when the original's
+ *     was ours because its house publishes none (reference.imputedPyramid).
  *  2. That result is capped: STRUCTURAL_CEILING (95) for everyone, tightened
  *     to UNVERIFIED_SCORE_CAP (90) for anything that is not editorially
  *     "verified" - earned by review, never a default - or that is a house
@@ -183,8 +196,8 @@ export function getPreCeilingScore(rawScore: number, dupe: DupeCandidate): numbe
  * Takes the whole candidate rather than a bare status so this cannot be
  * bypassed by a call site that has the status to hand but not the producer.
  */
-export function getPublishedScore(rawScore: number, dupe: DupeCandidate): number {
-  const preCeiling = getPreCeilingScore(rawScore, dupe);
+export function getPublishedScore(rawScore: number, dupe: DupeCandidate, reference: ReferenceFragrance): number {
+  const preCeiling = getPreCeilingScore(rawScore, dupe, reference);
   const verified = dupe.verificationStatus === "verified" && !isHouseProducer(dupe.producerSlug);
   const cap = verified ? STRUCTURAL_CEILING : Math.min(UNVERIFIED_SCORE_CAP, STRUCTURAL_CEILING);
   return Math.min(preCeiling, cap);
@@ -232,13 +245,20 @@ export interface VerificationBadgeInfo {
   description: string;
 }
 
-/** Appended to a badge description when the listing's pyramid was ours, not
- *  the seller's - see DupeCandidate.pyramidSource and
- *  IMPUTED_PYRAMID_PENALTY. */
-function pyramidSourceNote(dupe: DupeCandidate): string {
-  return dupe.pyramidSource === "imputed"
-    ? " Its note-tier split was assigned by us, not the seller, so 10 points are subtracted before any cap applies."
-    : "";
+/** Appended to a badge description when either pyramid's tiers were ours -
+ *  see pyramidIsOurs and IMPUTED_PYRAMID_PENALTY. Names which side, because
+ *  "the seller didn't tier it" and "the house didn't tier it" are different
+ *  facts about different companies. */
+function pyramidSourceNote(dupe: DupeCandidate, reference: ReferenceFragrance): string {
+  if (!pyramidIsOurs(dupe, reference)) return "";
+  const sides = [
+    dupe.pyramidSource === "imputed" ? "this listing's note tiers were assigned by us, not the seller" : null,
+    reference.imputedPyramid != null
+      ? `${reference.brand} publishes no note pyramid for ${reference.name} and its tiers were assigned by us`
+      : null,
+  ].filter((s): s is string => s != null);
+  const joined = sides.join("; and ");
+  return ` Because ${joined}, 10 points are subtracted before any cap applies.`;
 }
 
 /**
@@ -272,7 +292,7 @@ export function getVerificationBadge(reference: ReferenceFragrance, dupe: DupeCa
     return {
       status: "declared",
       label: "Our own product — self-declared",
-      description: `This is COUNTERSCENT's own fragrance. We don't mark our own listings editorially verified, so its score is capped exactly like any other unverified listing (${UNVERIFIED_SCORE_CAP}%).${pyramidSourceNote(dupe)}`,
+      description: `This is COUNTERSCENT's own fragrance. We don't mark our own listings editorially verified, so its score is capped exactly like any other unverified listing (${UNVERIFIED_SCORE_CAP}%).${pyramidSourceNote(dupe, reference)}`,
     };
   }
 
@@ -282,14 +302,14 @@ export function getVerificationBadge(reference: ReferenceFragrance, dupe: DupeCa
     return {
       status,
       label: "Editorially verified",
-      description: `Checked by us against independent sources before publishing. Capped at ${STRUCTURAL_CEILING}% — no formula built on declared notes can certify identical composition.${pyramidSourceNote(dupe)}`,
+      description: `Checked by us against independent sources before publishing. Capped at ${STRUCTURAL_CEILING}% — no formula built on declared notes can certify identical composition.${pyramidSourceNote(dupe, reference)}`,
     };
   }
 
   return {
     status: "declared",
     label: "Producer declared",
-    description: `Reported by the producer, not yet independently verified. Score capped at ${UNVERIFIED_SCORE_CAP}% until it is.${pyramidSourceNote(dupe)}`,
+    description: `Reported by the producer, not yet independently verified. Score capped at ${UNVERIFIED_SCORE_CAP}% until it is.${pyramidSourceNote(dupe, reference)}`,
   };
 }
 

@@ -94,6 +94,15 @@ function findReference(slug: string): ReferenceFragrance | undefined {
 }
 
 function describe(reference: ReferenceFragrance): string {
+  // Where the house publishes no pyramid, "opening on X, drying down to Y"
+  // would state our tiering as fact in search results, where the notice that
+  // explains it is not visible. Name notes without tiers instead.
+  if (reference.imputedPyramid) {
+    const notes = [...reference.notes.top, ...reference.notes.heart, ...reference.notes.base]
+      .slice(0, 4)
+      .join(", ");
+    return `${reference.name} by ${reference.brand} is an ${reference.concentration.toLowerCase()} in the ${reference.family.toLowerCase()} family, with notes including ${notes}. Notes, longevity, sillage and price per ml, plus any alternatives listed against it.`;
+  }
   const top = reference.notes.top.slice(0, 2).join(" and ");
   const base = reference.notes.base.slice(0, 2).join(" and ");
   return `${reference.name} by ${reference.brand} is an ${reference.concentration.toLowerCase()} in the ${reference.family.toLowerCase()} family, opening on ${top} and drying down to ${base}. Notes, longevity, sillage and price per ml, plus any alternatives listed against it.`;
@@ -194,8 +203,10 @@ export default function FragrancePage({ params }: { params: { slug: string } }) 
           </p>
           <h1 className="max-w-[16ch] text-balance font-display text-fluid-h1 leading-[1.05]">{reference.name}</h1>
           <p className="max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
-            {reference.concentration} in the {reference.family.toLowerCase()} family. Full note
-            pyramid, facet profile and price per ml below.
+            {reference.concentration} in the {reference.family.toLowerCase()} family.{" "}
+            {reference.imputedPyramid
+              ? "Its notes (tiered by us, as explained below), facet profile and price per ml."
+              : "Full note pyramid, facet profile and price per ml below."}
           </p>
         </div>
       </header>
@@ -316,7 +327,33 @@ export default function FragrancePage({ params }: { params: { slug: string } }) 
           ruled sections further down read as a separate, outward-looking half
           of the page. */}
       <section className="mt-16">
-        <h2 className="font-display text-fluid-h3">The note pyramid</h2>
+        <h2 className="font-display text-fluid-h3">
+          {reference.imputedPyramid ? "The notes, tiered by us" : "The note pyramid"}
+        </h2>
+        {/* Founder decision 2026-12-18: where the house publishes no pyramid
+            (Louis Vuitton), we tier the notes ourselves and say so here,
+            BEFORE the grid, so nobody reads our split as the house's. The
+            notes are sourced; only their placement is ours. Every sentence is
+            a claim about code: the 10 points are applyPyramidPenalty in
+            lib/verification.ts. */}
+        {reference.imputedPyramid && (
+          <p
+            role="note"
+            className="mt-4 max-w-[64ch] rounded-frame border border-primary/30 bg-secondary/50 p-4 text-sm leading-relaxed"
+          >
+            <strong className="font-semibold">
+              {reference.brand} does not publish a note pyramid for {reference.name}.
+            </strong>{" "}
+            It lists the notes, but not which of them open the fragrance, carry its heart or
+            stay to the end. The notes below are the ones{" "}
+            {reference.imputedPyramid.notesListedBy.join(" and ")} list for it. Their split into
+            top, heart and base is Counterscent&rsquo;s own assessment, not{" "}
+            {`${reference.brand}'s`}, so any match score against {reference.name} is reduced by
+            10 points.
+            Counterscent is independent and is not affiliated with, endorsed or sponsored by{" "}
+            {reference.brand}; the name is used only to identify the fragrance.
+          </p>
+        )}
         <dl className="mt-6 grid gap-px overflow-hidden rounded-frame border border-border bg-border sm:grid-cols-3">
           {(
             [

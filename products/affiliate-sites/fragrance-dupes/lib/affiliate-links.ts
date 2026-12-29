@@ -813,6 +813,15 @@ export const affiliateLinks: Record<string, AffiliateLinkEntry> = {
     subId: "aromapassions-audacious__linterdit",
     label: "AromaPassions AUDACIOUS, inspired by Givenchy L'Interdit",
   },
+  // Added 2026-12-18 with the first Louis Vuitton listing. aw_product_id from
+  // the September Opulensi feed; in stock on opulensi.com the same day.
+  "dupe-anfar-1950-artisan-blu": {
+    network: "awin",
+    merchantId: "123248",
+    deepLink: "https://www.awin1.com/pclick.php?p=43494950275&a=3064149&m=123248",
+    subId: "anfar-1950-artisan-blu__imagination",
+    label: "Anfar 1950 Artisan Blu Extrait 100ml at Opulensi",
+  },
 };
 
 /**

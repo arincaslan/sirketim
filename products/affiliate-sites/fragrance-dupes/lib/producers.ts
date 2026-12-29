@@ -130,6 +130,16 @@ const LISTED_PRODUCERS: Producer[] = [
     blurb:
       "Afnan-perfumed sister label sold under its own name — the feed's own copy credits Afnan as the perfumer behind Zimaya's range.",
   },
+  // Added 2026-12-18 with its first listing, Artisan Blu against Louis Vuitton
+  // Imagination. The blurb says only what has been checked: who stocks it.
+  // Nothing about the company itself has been researched, and anything more
+  // would be a claim about a real business we have not verified.
+  {
+    slug: "anfar-1950",
+    name: "Anfar 1950",
+    blurb:
+      "Sold here through Opulensi. We have not researched the house beyond its reseller's own listings.",
+  },
   // Added 2026-09-03 with the FIRST listings from a second merchant, Clone of
   // Perfume (Awin 117395). Structurally different from every producer above and
   // it is worth being explicit about why:

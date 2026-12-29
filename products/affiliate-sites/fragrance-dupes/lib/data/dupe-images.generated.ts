@@ -9,8 +9,8 @@
  * the generated note-signature mark instead. See the script header for why the
  * licence is tied to the link rather than to the picture.
  *
- * Generated: 2026-09-07T17:49:14.247Z
- * Images:    77
+ * Generated: 2026-12-18T08:59:35.797Z
+ * Images:    78
  */
 
 export const DUPE_IMAGES: Record<string, string> = {
@@ -44,6 +44,7 @@ export const DUPE_IMAGES: Record<string, string> = {
   "fragrance-world-vanille-en-tobacco": "/images/dupe/fragrance-world-vanille-en-tobacco.jpg",
   "lattafa-ameer-al-oudh-intense-oud": "/images/dupe/lattafa-ameer-al-oudh-intense-oud.jpg",
   "zimaya-oud-is-great": "/images/dupe/zimaya-oud-is-great.jpg",
+  "anfar-1950-artisan-blu": "/images/dupe/anfar-1950-artisan-blu.jpg",
   "the-clone-rouge-veil-no-13": "/images/dupe/the-clone-rouge-veil-no-13.jpg",
   "the-clone-thunderstorm-no-93": "/images/dupe/the-clone-thunderstorm-no-93.jpg",
   "the-clone-ultimatum-no-53": "/images/dupe/the-clone-ultimatum-no-53.jpg",

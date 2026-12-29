@@ -3767,6 +3767,62 @@ const LISTINGS: DupeCandidate[] = [
     ],
     verificationStatus: "declared",
   },
+  // ── Louis Vuitton, 2026-12-18 ───────────────────────────────────────────
+  // The first listing against a Louis Vuitton original. Opulensi names the
+  // original itself ("If you love "Imagination" ... there is simply no better
+  // than Anfar Artisan Blu"), and its declared pyramid is Imagination's
+  // listed notes almost material for material, so this is a cited pairing.
+  // Notes are Opulensi's, with the transcription rule above: geographic
+  // qualifiers dropped (Calabrian Bergamot -> Bergamot, Chinese Black Tea ->
+  // Black Tea, Sicilian Orange -> Orange), nothing renamed beyond that, so
+  // Olibanum stays Olibanum. Its tiers are the seller's own (declared); the
+  // ORIGINAL's tiers are ours, because Louis Vuitton publishes none, and
+  // lib/verification.ts takes the 10 points off for that.
+  //
+  // Considered and NOT added the same day: Grandeur Elite Soaked Sun Exclusif,
+  // which Opulensi describes as "Inspired and derived from Afternoon Swim
+  // perfume" - out of stock on opulensi.com on 2026-12-18 and again on
+  // 2026-12-29. Add it when it returns (aw_product_id 43494950640).
+  {
+    slug: "anfar-1950-artisan-blu",
+    referenceSlug: "imagination",
+    name: "Artisan Blu",
+    brand: "Anfar 1950",
+    producerSlug: "anfar-1950",
+    family: "Citrus Aromatic",
+    pyramidSource: "declared",
+    pairingBasis: {
+      source: "Opulensi product listing",
+      quote:
+        'If you love "Imagination", with depth that has a boost of citrus and barber shop clean scent, then there is simply no better than Anfar Artisan Blu',
+      url: "https://www.opulensi.com/products/anfar-1950-artisan-blu-100ml-extrait-de-parfum",
+    },
+    notes: {
+      top: ["Citron", "Bergamot", "Orange"],
+      heart: ["Neroli", "Ginger", "Cinnamon"],
+      base: ["Black Tea", "Guaiac Wood", "Olibanum", "Ambroxan"],
+    },
+    facets: { freshness: 7, sweetness: 3, warmth: 5, woodyDepth: 5, longevity: 8, sillage: 7 },
+    longevityHoursRange: [7, 9],
+    sillageLabel: "Strong",
+    priceUsd: 32,
+    bottleMl: 100,
+    concentration: "Extrait de Parfum",
+    verdict: "Opulensi sells this to people who love 'Imagination', and the declared notes support the comparison: bergamot, neroli, ginger, cinnamon, black tea and ambroxan, six of the seven notes Louis Vuitton and Parfumo list for Imagination, are all declared here. Part of what the score loses is placement rather than material. Opulensi puts black tea in the base where our split puts it in the heart, and because Louis Vuitton publishes no pyramid there is no house answer to which is right; the score also carries the 10 points we take off whenever the tiering is ours. The real differences are citron and orange at the top, and guaiac wood and olibanum underneath where Imagination lists cedar, so expect it smokier and woodier as it dries down. It is sold as an extrait de parfum, which may wear longer than the original, but we have not tested that.",
+    offers: [
+      {
+        merchant: "Opulensi Perfumes",
+        productName: "ANFAR 1950 Artisan Blu 100ml Extrait de Parfum",
+        productUrl: "https://www.opulensi.com/products/anfar-1950-artisan-blu-100ml-extrait-de-parfum",
+        price: 24.99,
+        currency: "GBP",
+        affiliateLinkId: "dupe-anfar-1950-artisan-blu",
+        // In stock on opulensi.com, checked 2026-12-18 and 2026-12-29.
+        inStock: true,
+      },
+    ],
+    verificationStatus: "declared",
+  },
 ];
 
 /**

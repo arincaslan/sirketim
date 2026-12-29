@@ -110,6 +110,8 @@ const SOURCES = {
   "fragrance-world-vanille-en-tobacco": { feed: FEED, productId: "43494950250" },
   "lattafa-ameer-al-oudh-intense-oud": { feed: FEED, productId: "43494950497" },
   "zimaya-oud-is-great": { feed: FEED, productId: "43494950652" },
+  // Added 2026-12-18, the first listing against a Louis Vuitton original.
+  "anfar-1950-artisan-blu": { feed: FEED, productId: "43494950275" },
 
   // ── Clone of Perfume (Awin 117395), added 2026-09-03. First entries here
   // from a second merchant. Same two conditions as everything above: the

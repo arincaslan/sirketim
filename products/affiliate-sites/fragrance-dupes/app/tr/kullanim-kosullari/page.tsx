@@ -17,7 +17,7 @@ export const metadata = legalMetadata({
   tr: "/tr/kullanim-kosullari/",
 });
 
-const UPDATED = "1 Kasım 2026";
+const UPDATED = "29 Aralık 2026";
 
 export default function KullanimKosullariPage() {
   return (
@@ -36,8 +36,10 @@ export default function KullanimKosullariPage() {
         sayfamızda</a> açıklanan yayımlanmış bir formülle hesaplanan kendi editoryal karşılaştırmamızdır.
       </p>
       <p>
-        <strong>Bu bir görüş ve analizdir, garanti değildir.</strong> Eşleşme puanı, beyan edilmiş iki
-        nota piramidinin birbirine ne kadar yakın olduğunu anlatır. İki parfümü benzer bulacağınızı vaat
+        <strong>Bu bir görüş ve analizdir, garanti değildir.</strong> Eşleşme puanı, iki nota piramidinin
+        birbirine ne kadar yakın olduğunu anlatır. Her piramit, parfüm evinin ya da satıcının yayımladığı
+        haliyle alınır; biri notalarını üst, orta ve dip olarak ayırmıyorsa ayrımı biz yaparız ve bunu
+        belirtiriz. İki parfümü benzer bulacağınızı vaat
         etmez ve ne satın almanız gerektiğine dair bir tavsiye değildir. Fiyatlar, stok durumu ve
         formüller bize haber verilmeden değişebilir.
       </p>

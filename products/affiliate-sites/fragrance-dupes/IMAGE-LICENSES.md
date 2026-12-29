@@ -24,14 +24,14 @@ feed so publishers can promote its products; we show a merchant's photograph
 only while we are enrolled in its programme and link to that product through
 it. Self-hosted, never hot-linked.
 
-| Directory | Merchant / programme | Shown (built HTML, 2026-11-01) | Status |
+| Directory | Merchant / programme | Shown (built HTML, 2026-12-29) | Status |
 |---|---|---|---|
 | `public/images/fragrance-cj/` | FragranceShop.com, CJ 16941446 | 116 | live |
 | `public/images/originals/` | FragranceShop.com, CJ 16941446 | 58 | live |
 | `public/images/fragrance-pm/` | Perfumania, CJ 17335854 | 6 | live |
-| `public/images/originals-pm/` | Perfumania, CJ 17335854 | 192 | live |
+| `public/images/originals-pm/` | Perfumania, CJ 17335854 | 198 | live |
 | `public/images/fragrance-irfe/` | Maison IRFE, CJ 17213922 | 8 | live |
-| `public/images/dupe/` | Opulensi (Awin 123248), Clone of Perfume (117395), AromaPassions (34989) | 77 | live |
+| `public/images/dupe/` | Opulensi (Awin 123248), Clone of Perfume (117395), AromaPassions (34989) | 78 | live |
 | `public/images/fragrance/` | My Perfume Shop, Awin 106089 | 74 | programme **closed for tracking** since 2026-09-01; still shown |
 
 **The closed programme's photographs stay on the site - founder decision,

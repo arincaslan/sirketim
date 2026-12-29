@@ -116,8 +116,8 @@ export function getRankedDupesFor(reference: ReferenceFragrance): DupeCandidate[
       const rawScore = computeSimilarity(reference, dupe);
       return {
         dupe,
-        published: getPublishedScore(rawScore, dupe),
-        raw: getPreCeilingScore(rawScore, dupe),
+        published: getPublishedScore(rawScore, dupe, reference),
+        raw: getPreCeilingScore(rawScore, dupe, reference),
       };
     })
     .sort((a, b) => {
@@ -146,7 +146,7 @@ export function getRankedDupesFor(reference: ReferenceFragrance): DupeCandidate[
  * safe to publish.
  */
 export function getPublishedSimilarity(reference: ReferenceFragrance, dupe: DupeCandidate): number {
-  return getPublishedScore(computeSimilarity(reference, dupe), dupe);
+  return getPublishedScore(computeSimilarity(reference, dupe), dupe, reference);
 }
 
 /**

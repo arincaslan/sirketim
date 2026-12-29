@@ -35,6 +35,12 @@ import { LEGAL_ENTITY, PRODUCER_CONSOLE } from "@/lib/site";
  * the 18+ rule, self-serve withdrawal on every plan, self-serve account
  * deletion, and the images-and-trademarks section.
  *
+ * 2026-12-29: section 1 no longer calls both pyramids "declared". Louis
+ * Vuitton publishes no pyramid, so the tiers of its entries are ours
+ * (lib/data/houses/louis-vuitton.ts), as some merchants' already were.
+ * Treated as a clarification, not a material change, so the console's
+ * POLICY_VERSION was not bumped.
+ *
  * NOT REVIEWED BY A LAWYER. PRODUCER-TERMS.md flags two clauses in particular
  * as needing a professional eye - governing law (a Türkiye-based A.Ş.
  * contracting with businesses mostly in the United States) and the data
@@ -61,7 +67,7 @@ export const metadata = legalMetadata({
   tr: "/tr/kullanim-kosullari/",
 });
 
-const UPDATED = "1 November 2026";
+const UPDATED = "29 December 2026";
 
 export default function TermsPage() {
   return (
@@ -84,7 +90,9 @@ export default function TermsPage() {
         </p>
         <p>
           <strong>It is opinion and analysis, not a guarantee.</strong> A match
-          score describes how close two declared note pyramids are. It does not
+          score describes how close two note pyramids are. Each is taken as its
+          house or seller publishes it; where one publishes no split into top,
+          heart and base, we make the split ourselves and say so. It does not
           promise that you will find two fragrances alike, and it is not advice
           about what to buy. Prices, availability and formulations change
           without us being told.

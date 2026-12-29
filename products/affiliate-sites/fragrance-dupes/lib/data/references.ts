@@ -12,6 +12,7 @@ import { INITIO } from "@/lib/data/houses/initio";
 import { IRFE } from "@/lib/data/houses/irfe";
 import { JEAN_PAUL_GAULTIER } from "@/lib/data/houses/jean-paul-gaultier";
 import { KILIAN } from "@/lib/data/houses/kilian";
+import { LOUIS_VUITTON } from "@/lib/data/houses/louis-vuitton";
 import { LE_LABO } from "@/lib/data/houses/le-labo";
 import { MAISON_MARGIELA } from "@/lib/data/houses/maison-margiela";
 import { OTHER_HOUSES } from "@/lib/data/houses/other";
@@ -111,6 +112,9 @@ const EDITORIAL: ReferenceFragrance[] = [
   ...AZZARO,
   ...VALENTINO,
   ...OTHER_HOUSES,
+  // Added 2026-12-18. The first house whose pyramids are tiered by us,
+  // because it publishes none: see the header of houses/louis-vuitton.ts.
+  ...LOUIS_VUITTON,
 ];
 
 /**

@@ -30,6 +30,22 @@ export interface ReferenceFragrance {
   priceUsd: number;
   bottleMl: number;
   concentration: string;
+  /**
+   * Set when the HOUSE publishes no note pyramid for this fragrance, only a
+   * flat list, so the top/heart/base split in `notes` is ours. Louis Vuitton
+   * is the case that forced it (2026-12-18): it lists "key notes" and never
+   * tiers, and every database we can read lists its fragrances flat too.
+   * Founder's decision: split them ourselves, and say so plainly on the page.
+   *
+   * `notesListedBy` names who lists the notes themselves (the notes are
+   * sourced, only their tiers are ours). Absent means the pyramid was
+   * published by the house or by independent sources that agree on the tiers.
+   *
+   * It has the same consequence as DupeCandidate.pyramidSource "imputed": any
+   * match score against this reference rests on our split, so
+   * lib/verification.ts subtracts the same 10 points (once, never twice).
+   */
+  imputedPyramid?: { notesListedBy: string[] };
   /** Flat, UNTIERED ingredient/INCI list, when sourced - unlike `notes`, this
    *  has no top/heart/base split. Compared to DupeCandidate.ingredients as
    *  plain Jaccard overlap in lib/similarity.ts. Optional and, as of
