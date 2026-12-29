@@ -100,4 +100,5 @@ export const LISTING_FIRST_LIVE: Record<string, string> = {
   "aromapassions-robust": "2026-09-05",
   "aromapassions-sweet": "2026-09-05",
   "aromapassions-uplifting": "2026-09-05",
+  "anfar-1950-artisan-blu": "2026-12-29",
 };
